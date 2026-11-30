@@ -462,37 +462,34 @@
 
   main[data-view="grid"] {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     padding-top: 12px;
-    max-width: 1600px;
-    margin-left: auto;
-    margin-right: auto;
   }
   main[data-view="grid"] .product {
     width: 100%;
     margin-left: 0;
     margin-right: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(100px, 40%);
+    grid-template-columns: minmax(0, 1fr) 42%;
     grid-template-rows: 1fr auto;
     align-items: center;
-    gap: 8px;
-    padding: 10px;
+    gap: 5px;
+    padding: 7px 6px 7px;
     border: 1px solid var(--rule);
     border-radius: 18px;
     background: var(--card-bg, rgba(255,255,255,0.03));
     border-color: var(--card-border, var(--rule));
     box-shadow: 0 6px 14px rgba(32, 20, 14, 0.1);
     overflow: hidden;
-    min-height: 260px;
+    min-height: 311px;
   }
   main[data-view="grid"] .product-thumb,
   main[data-view="grid"] .flacon {
     grid-column: 2;
     grid-row: 1 / span 2;
     width: 100%;
-    height: 205px;
+    height: 241px;
     border-radius: 18px;
     overflow: hidden;
     flex-shrink: 0;
@@ -510,20 +507,25 @@
   }
   main[data-view="grid"] .product .name {
     font-size: 16px;
+    overflow-wrap: anywhere;
   }
   main[data-view="grid"] .product .brand {
     font-size: 10px;
+    overflow-wrap: anywhere;
   }
   main[data-view="grid"] .product .price {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 2;
-    font-size: 18px;
+    font-size: 14px;
     text-align: left;
+    white-space: normal;
+    z-index: 1;
     width: 100%;
   }
 
   @media (max-width: 600px) {
     header { padding: 16px 14px 10px; }
+    header.has-discount { padding-right: 130px; min-height: 100px; }
     header .wordmark { font-size: 25px; }
     nav.tabs { gap: 18px; padding-left: 14px; padding-right: 14px; }
     .filter-wrap,
@@ -531,20 +533,6 @@
     .view-panel { padding-left: 14px; padding-right: 14px; }
     .sample-set-launch-wrap { padding: 0 14px; }
     main { padding: 6px 14px 100px; }
-    main[data-view="grid"] {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-    main[data-view="grid"] .product {
-      grid-template-columns: minmax(0, 1fr) minmax(96px, 34%);
-      min-height: 200px;
-      padding: 10px;
-    }
-    main[data-view="grid"] .product-thumb,
-    main[data-view="grid"] .flacon {
-      height: 155px;
-    }
-    main[data-view="grid"] .product .name { font-size: 17px; }
     .sheet { padding-left: 16px; padding-right: 16px; }
   }
 
@@ -1301,7 +1289,7 @@
 <body>
 
 <header>
-  <p class="wordmark">ESSENS</p>
+  <p class="wordmark">Parfumeria</p>
   <p class="tagline">Парфюмерная лавка</p>
   <div id="discountBadge">
     <div class="db-title">🔥 Более 800 Kč</div>
@@ -1432,12 +1420,12 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/goods/full/lux02_Silver_Orange_01.jpg",
       "https://static.essensworld.com//images/goods/galleries/lux02/lux02_Silver_Orange_02.jpg"
     ] },
-    { id: 4, name: "FLEUR NARCOTIQUE", brand: "Nishane", price: 1084, stock: true, code: "lux-04", compareUrl: "https://allegro.cz/produkt/ex-nihilo-fleur-narcotique-edp-100-ml-unisex-a854dcb6-467b-42cc-b808-149f805f2496?offerId=18703695752&utm_medium=cpc&utm_source=heureka.cz&utm_feed=52a03cc8-d311-4280-8b74-f27eebbedb53&hgtid=d9cb16de-0e76-4300-8f1b-d36c330c5acc", compareLabel: "Сравнить цену", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.27571.2x.avif", gallery: [
+    { id: 4, name: "FLEUR NARCOTIQUE", brand: "Nishane", price: 1084, stock: true, code: "lux-04", compareUrl: "https://www.ingredients-store.com/ex-nihilo-fleur-narcotique-eau-de-parfum", compareLabel: "Сравнить цену", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.27571.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.27571.2x.avif",
       "https://static.essensworld.com/images/goods/full/lux03_Ultramarine_Blue_01.jpg",
       "https://static.essensworld.com//images/goods/galleries/lux03/lux03_Ultramarine_Blue_03.jpg"
     ] },
-    { id: 5, name: "SIRRAH", brand: "Tiziana Terenzi", price: 2797, stock: true, code: "lux-05", compareUrl: "https://www.notino.cz/tiziana-terenzi/sirrah-parfemovy-extrakt-unisex/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/tiziana-terenzi/8016741642555_01-o/sirrah___210913.jpg", gallery: [
+    { id: 5, name: "SIRRAH", brand: "Maison", price: 2797, stock: true, code: "lux-05", compareUrl: "https://www.notino.cz/tiziana-terenzi/sirrah-parfemovy-extrakt-unisex/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/tiziana-terenzi/8016741642555_01-o/sirrah___210913.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/tiziana-terenzi/8016741642555_01-o/sirrah___210913.jpg",
       "https://static.essensworld.com/images/goods/full/lux05_Stellar%20Glow_01.jpg",
       "https://static.essensworld.com//images/goods/galleries/lux05/lux05_Stellar%20Glow_02.jpg"
@@ -1477,12 +1465,12 @@ const FRAGRANCES = {
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/C/CHANEL/304707/57735-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/goods/full/m015_02.jpg"
     ] },
-    { id: 10, name: "TOBACCO OUD", brand: "Tom Ford", price: 2600, stock: true, code: "m809", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.21402.2x.avif", gallery: [
+    { id: 10, name: "TOBACCO OUD", brand: "Maison", price: 2600, stock: true, code: "m809", compareUrl: "https://www.notino.cz/tom-ford/tobacco-oud-parfemovana-voda-unisex/", compareLabel: "Сравнить цену (100 ml)", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.21402.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.21402.2x.avif",
       "https://static.essensworld.com/images/r/200/goods/galleries/m80950xr/m_809.jpg",
       "https://static.essensworld.com/images/goods/full/M_809_01.jpg"
     ] },
-    { id: 14, name: "ERBA PURA", brand: "Xerjoff", price: 1250, stock: true, code: "m905", compareUrl: "https://www.douglas.cz/cs/p/5009877070", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/ukgqdU270274-0-global.jpg?context=bWFzdGVyfGltYWdlc3w2MjAwNHxpbWFnZS9qcGVnfGFEVXdMMmcyT0M4NE1UTXlOVFV6T1RjeU1USTBOaTkxYTJkeFpGVXlOekF5TnpSZk1GOW5iRzlpWVd3dWFuQm58YWRkYjQ5MzdlNWQ4OGE5YWY2YzZjZGVjOGVmNDcxZThhYjQ4NWMyMWFiMTkzOWM2ZWIzNDkyNzRiMzdmZjZlNw&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775", gallery: [
+    { id: 14, name: "ERBA PURA", brand: "Maison", price: 1250, stock: true, code: "m905", compareUrl: "https://www.douglas.cz/cs/p/5009877070", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/ukgqdU270274-0-global.jpg?context=bWFzdGVyfGltYWdlc3w2MjAwNHxpbWFnZS9qcGVnfGFEVXdMMmcyT0M4NE1UTXlOVFV6T1RjeU1USTBOaTkxYTJkeFpGVXlOekF5TnpSZk1GOW5iRzlpWVd3dWFuQm58YWRkYjQ5MzdlNWQ4OGE5YWY2YzZjZGVjOGVmNDcxZThhYjQ4NWMyMWFiMTkzOWM2ZWIzNDkyNzRiMzdmZjZlNw&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775", gallery: [
       "https://media.douglas.cz/medias/ukgqdU270274-0-global.jpg?context=bWFzdGVyfGltYWdlc3w2MjAwNHxpbWFnZS9qcGVnfGFEVXdMMmcyT0M4NE1UTXlOVFV6T1RjeU1USTBOaTkxYTJkeFpGVXlOekF5TnpSZk1GOW5iRzlpWVd3dWFuQm58YWRkYjQ5MzdlNWQ4OGE5YWY2YzZjZGVjOGVmNDcxZThhYjQ4NWMyMWFiMTkzOWM2ZWIzNDkyNzRiMzdmZjZlNw&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775",
       "https://static.essensworld.com/images/r/200/goods/galleries/m90550x/m_905.jpg",
       "https://static.essensworld.com/images/goods/full/M905_01.jpg"
@@ -1497,22 +1485,22 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/r/200/goods/galleries/m90250xr/m_902.jpg",
       "https://static.essensworld.com/images/goods/full/M_902_01.jpg"
     ] },
-    { id: 17, name: "BOIS D'ARGENT", brand: "Dior", price: 2233, stock: true, code: "m050", compareUrl: "https://www.dior.com/en_cz/beauty/products/bois-dargent-Y0959160.html", compareLabel: "Сравнить цену", image: "https://www.miniparfum.eu/cdn/shop/files/dior-bois-dargent-esprit.jpg?v=1760551479&width=1280", gallery: [
+    { id: 17, name: "BOIS D'ARGENT", brand: "Atelier", price: 2233, stock: true, code: "m050", compareUrl: "https://www.dior.com/en_cz/beauty/products/bois-dargent-Y0959160.html", compareLabel: "Сравнить цену", image: "https://www.miniparfum.eu/cdn/shop/files/dior-bois-dargent-esprit.jpg?v=1760551479&width=1280", gallery: [
       "https://www.miniparfum.eu/cdn/shop/files/dior-bois-dargent-esprit.jpg?v=1760551479&width=1280",
       "https://static.essensworld.com/images/r/200/goods/galleries/m05050x/m_050.jpg",
       "https://static.essensworld.com/images/goods/full/M050_01.jpg"
     ] },
-    { id: 18, name: "PLAY SPORT", brand: "Play", price: 800, stock: true, code: "m049", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.14596.2x.avif", gallery: [
+    { id: 18, name: "PLAY SPORT", brand: "Play", price: 800, stock: true, code: "m049", compareUrl: "https://parfemy.heureka.cz/givenchy-play-sport-toaletni-voda-panska-50-ml/", compareLabel: "Сравнить цену", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.14596.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.14596.2x.avif",
       "https://static.essensworld.com/images/goods/full/M049_01.jpg",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04950x/m_049.jpg"
     ] },
-    { id: 19, name: "MYSLF", brand: "Maison", price: 1000, stock: true, code: "m048", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.59744.2x.avif", gallery: [
+    { id: 19, name: "MYSLF", brand: "Maison", price: 1000, stock: true, code: "m048", compareUrl: "https://parfemy.heureka.cz/yves-saint-laurent-myslf-parfemovana-voda-panska-60-ml-plnitelny-flakon/", compareLabel: "Сравнить цену (60 ml)", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.59744.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.59744.2x.avif",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04850x/m_048.jpg",
       "https://static.essensworld.com/images/goods/full/M048_01.jpg"
     ] },
-    { id: 20, name: "WOOD SAGE & SEA SALT", brand: "Jo Malone London", price: 812, stock: true, code: "m047", image: "https://data.fragranza.cz/data/tmp/3/0/372520_3.cs.jpg?1755089251_1", gallery: [
+    { id: 20, name: "WOOD SAGE & SEA SALT", brand: "Jo Malone London", price: 812, stock: true, code: "m047", compareUrl: "https://www.douglas.cz/cs/p/3001005017", compareLabel: "Сравнить цену", image: "https://data.fragranza.cz/data/tmp/3/0/372520_3.cs.jpg?1755089251_1", gallery: [
       "https://data.fragranza.cz/data/tmp/3/0/372520_3.cs.jpg?1755089251_1",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04750x/m_047.jpg",
       "https://static.essensworld.com/images/goods/full/M047_01.jpg"
@@ -1522,22 +1510,22 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/r/200/goods/galleries/m04650x/m_046.jpg",
       "https://static.essensworld.com/images/goods/full/M046_01.jpg"
     ] },
-    { id: 22, name: "PHANTOM", brand: "Paco Rabanne", price: 800, stock: true, code: "m045", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.81927.2x.avif", gallery: [
+    { id: 22, name: "PHANTOM", brand: "Paco Rabanne", price: 800, stock: true, code: "m045", compareUrl: "https://parfemy.heureka.cz/paco-rabanne-phantom-toaletni-voda-panska-50-ml/", compareLabel: "Сравнить цену", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.81927.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.81927.2x.avif",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04550x/m45.jpg",
       "https://static.essensworld.com/images/goods/full/M045_01.jpg"
     ] },
-    { id: 23, name: "GENTLEMAN", brand: "Givenchy", price: 913, stock: true, code: "m043", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/G/GIVENCHY/427762/51965-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
+    { id: 23, name: "GENTLEMAN", brand: "Givenchy", price: 913, stock: true, code: "m043", compareUrl: "https://parfemy.heureka.cz/givenchy-gentleman-givenchy-toaletni-voda-panska-60-ml/", compareLabel: "Сравнить цену (60 ml)", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/G/GIVENCHY/427762/51965-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/G/GIVENCHY/427762/51965-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04350x/m_043.jpg",
       "https://static.essensworld.com/images/goods/full/M043_01.jpg"
     ] },
-    { id: 24, name: "THE ONE FOR MEN", brand: "Dolce & Gabbana", price: 714, stock: true, code: "m042", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/169279/63198-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
+    { id: 24, name: "THE ONE FOR MEN", brand: "Dolce & Gabbana", price: 714, stock: true, code: "m042", compareUrl: "https://parfemy.heureka.cz/dolce-gabbana-the-one-pour-homme-parfem-pansky-50-ml/", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/169279/63198-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/169279/63198-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04250x/m_042.jpg",
       "https://static.essensworld.com/images/goods/full/M042_01.jpg"
     ] },
-    { id: 25, name: "BAD BOY", brand: "Carolina Herrera", price: 900, stock: true, code: "m041", image: "https://media.douglas.cz/medias/huRv611215338-1-dgl-CZ.png?context=bWFzdGVyfGltYWdlc3wxNzExMTZ8aW1hZ2UvcG5nfGFHSmpMMmhtTXk4Mk1qY3pPVEUyTURBd05qWTROaTlvZFZKMk5qRXhNakUxTXpNNFh6RmZaR2RzTFVOYUxuQnVad3w0MDVlYzIwMjJiNmIyM2I4YmExNDJhOWY0NTgxYjA1NzkwMDNkNDJlMGY0Mjk0YTY0NjZlZWIzODdjMjA1Yzg3&grid=true&imdensity=1&imwidth=603", gallery: [
+    { id: 25, name: "BAD BOY", brand: "David Beckham", price: 900, stock: true, code: "m041", compareUrl: "https://parfemy.heureka.cz/carolina-herrera-bad-boy-toaletni-voda-panska-50-ml/", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/huRv611215338-1-dgl-CZ.png?context=bWFzdGVyfGltYWdlc3wxNzExMTZ8aW1hZ2UvcG5nfGFHSmpMMmhtTXk4Mk1qY3pPVEUyTURBd05qWTROaTlvZFZKMk5qRXhNakUxTXpNNFh6RmZaR2RzTFVOYUxuQnVad3w0MDVlYzIwMjJiNmIyM2I4YmExNDJhOWY0NTgxYjA1NzkwMDNkNDJlMGY0Mjk0YTY0NjZlZWIzODdjMjA1Yzg3&grid=true&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/huRv611215338-1-dgl-CZ.png?context=bWFzdGVyfGltYWdlc3wxNzExMTZ8aW1hZ2UvcG5nfGFHSmpMMmhtTXk4Mk1qY3pPVEUyTURBd05qWTROaTlvZFZKMk5qRXhNakUxTXpNNFh6RmZaR2RzTFVOYUxuQnVad3w0MDVlYzIwMjJiNmIyM2I4YmExNDJhOWY0NTgxYjA1NzkwMDNkNDJlMGY0Mjk0YTY0NjZlZWIzODdjMjA1Yzg3&grid=true&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/r/200/goods/galleries/m04150x/m_041.jpg",
       "https://static.essensworld.com/images/goods/full/M041_01.jpg"
@@ -1550,7 +1538,10 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/eoebCu1217691-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxMzUzMTV8aW1hZ2UvanBlZ3xhRFUyTDJnNVlpODJNekkzTlRnME9EVXpNVGs1T0M5bGIyVmlRM1V4TWpFM05qa3hYekJmWjJ4dlltRnNMbXB3Wnd8NzRmYWVmZTdkMzM0YTkyMmUyYjE5NzJmYzIxZmUwOWIyYTBjNTYzYzJmYzdiYzc5YWNhMGE4MTdmNzNjNzVkZQ&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775",
       "https://static.essensworld.com/images/goods/full/perfume-m.png"
     ] },
-    { id: 29, name: "MAN WOOD ESSENCE", brand: "Bvlgari", price: 947, stock: true, code: "m036", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/B/BVLGARI/447694/86920-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
+    { id: 28, name: "EARL GREY & CUCUMBER", brand: "Jo Malone London", price: 1180, stock: true, code: "m038", compareUrl: "https://www.jomalone.ca/product/25946/15968/colognes/earl-grey-cucumber-cologne", compareLabel: "Сравнить цену (100 ml, CAD)", image: "https://www.jomalone.ca/media/export/cms/products/1000x1000/jo_sku_L38L01_1000x1000_0.png", gallery: [
+      "https://www.jomalone.ca/media/export/cms/products/1000x1000/jo_sku_L38L01_1000x1000_0.png"
+    ] },
+    { id: 29, name: "MAN WOOD ESSENCE", brand: "Maison", price: 947, stock: true, code: "m036", compareUrl: "https://www.notino.cz/bvlgari/man-wood-essence-parfemovana-voda-pro-muze/", compareLabel: "Сравнить цену (100 ml)", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/B/BVLGARI/447694/86920-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/B/BVLGARI/447694/86920-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/f/webp/goods/thumb/m036_02.jpg",
       "https://static.essensworld.com//images/goods/galleries/m03650/m036_01.jpg"
@@ -1563,7 +1554,7 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/HB2B5M1187222-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxNTI2NjR8aW1hZ2UvanBlZ3xhRGRtTDJnNFpDODNNREl6TWpJd056TXlOekkyTWk5SVFqSkNOVTB4TVRnM01qSXlYekJmWjJ4dlltRnNMbXB3Wnd8ODdiZDU1Yjc3MWU0ZjM3MmIyNWQxNDU0OTVlNzRkNDkxMWE2ZGU5NTZhZDllNTBmOTFlMGY5ZDFhMjhmOWI5Mg&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-m.png"
     ] },
-    { id: 32, name: "L. 12. 12 WHITE BLANC", brand: "Lacoste", price: 985, stock: true, code: "m028", image: "https://media.douglas.cz/medias/yvZZUk1168574-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTY0NzN8aW1hZ2UvanBlZ3xhREV4TDJobVlpODBPVGM1TlRNeE1qWTRNRGs1TUM5NWRscGFWV3N4TVRZNE5UYzBYekJmWkdkc0xVTmFMbXB3Wnd8NDRiZTFlY2Q0ZWNkZDRlNzM3ODBhYzZhMGE2MWViMWRjOWMxMjQ0MDYwN2VhNDBhZjYyMjY4NTg0ZmRlYzkxOA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
+    { id: 32, name: "L. 12. 12 WHITE BLANC", brand: "Maison", price: 985, stock: true, code: "m028", compareUrl: "https://www.douglas.cz/cs/p/5011285114", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/yvZZUk1168574-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTY0NzN8aW1hZ2UvanBlZ3xhREV4TDJobVlpODBPVGM1TlRNeE1qWTRNRGs1TUM5NWRscGFWV3N4TVRZNE5UYzBYekJmWkdkc0xVTmFMbXB3Wnd8NDRiZTFlY2Q0ZWNkZDRlNzM3ODBhYzZhMGE2MWViMWRjOWMxMjQ0MDYwN2VhNDBhZjYyMjY4NTg0ZmRlYzkxOA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/yvZZUk1168574-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTY0NzN8aW1hZ2UvanBlZ3xhREV4TDJobVlpODBPVGM1TlRNeE1qWTRNRGs1TUM5NWRscGFWV3N4TVRZNE5UYzBYekJmWkdkc0xVTmFMbXB3Wnd8NDRiZTFlY2Q0ZWNkZDRlNzM3ODBhYzZhMGE2MWViMWRjOWMxMjQ0MDYwN2VhNDBhZjYyMjY4NTg0ZmRlYzkxOA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-m.png"
     ] },
@@ -1579,7 +1570,7 @@ const FRAGRANCES = {
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/767099/367376-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/goods/full/perfume-m.png"
     ] },
-    { id: 36, name: "MAN EAU FRAÎCHE", brand: "Versace", price: 750, stock: true, code: "m014", compareUrl: "https://www.douglas.cz/cs/p/2001005284?variant=228727", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/gFtQDQ228726-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTIxODF8aW1hZ2UvanBlZ3xhRFV6TDJnNE1pODBPVGM1TlRVd01qZ3dNRGt5Tmk5blJuUlJSRkV5TWpnM01qWmZNRjlrWjJ3dFExb3VhbkJufDU4YThhZjVmOTZmMTM4NDE1YTA0YjVhYjhhYjNjZmI3MTc4MGZhYWVhYzZmMzFlMDhjMzUyNmQyZjFhNjQ5ZjM&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775", gallery: [
+    { id: 36, name: "MAN EAU FRAÎCHE", brand: "Hermès", price: 750, stock: true, code: "m014", compareUrl: "https://www.douglas.cz/cs/p/2001005284?variant=228727", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/gFtQDQ228726-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTIxODF8aW1hZ2UvanBlZ3xhRFV6TDJnNE1pODBPVGM1TlRVd01qZ3dNRGt5Tmk5blJuUlJSRkV5TWpnM01qWmZNRjlrWjJ3dFExb3VhbkJufDU4YThhZjVmOTZmMTM4NDE1YTA0YjVhYjhhYjNjZmI3MTc4MGZhYWVhYzZmMzFlMDhjMzUyNmQyZjFhNjQ5ZjM&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775", gallery: [
       "https://media.douglas.cz/medias/gFtQDQ228726-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTIxODF8aW1hZ2UvanBlZ3xhRFV6TDJnNE1pODBPVGM1TlRVd01qZ3dNRGt5Tmk5blJuUlJSRkV5TWpnM01qWmZNRjlrWjJ3dFExb3VhbkJufDU4YThhZjVmOTZmMTM4NDE1YTA0YjVhYjhhYjNjZmI3MTc4MGZhYWVhYzZmMzFlMDhjMzUyNmQyZjFhNjQ5ZjM&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775",
       "https://static.essensworld.com/images/goods/full/perfume-m.png"
     ] },
@@ -1605,9 +1596,9 @@ const FRAGRANCES = {
     ] },
   ],
   Women: [
-    { id: 11, name: "COCO MADEMOISELLE", brand: "Chanel", price: 1464, stock: true, code: "w117", compareUrl: "https://www.douglas.cz/cs/p/1000722295?variant=103895", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/stbDht103895-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wzNTQ1MnxpbWFnZS9qcGVnfGFHVTJMMmhsTnk4MU1URTBNRGd4TURjd01qZzNPQzl6ZEdKRWFIUXhNRE00T1RWZk1GOWtaMnd0UTFvdWFuQm58NGJjOTNhZjY5Yzg3ZTk3NzU5OTk0Mjc4OTdjYjVjYTU3NjhlZjY5OTYxZjI3ZDE2Y2U3ZTEyODY1NDk2MjRlMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
-      "https://media.douglas.cz/medias/stbDht103895-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wzNTQ1MnxpbWFnZS9qcGVnfGFHVTJMMmhsTnk4MU1URTBNRGd4TURjd01qZzNPQzl6ZEdKRWFIUXhNRE00T1RWZk1GOWtaMnd0UTFvdWFuQm58NGJjOTNhZjY5Yzg3ZTk3NzU5OTk0Mjc4OTdjYjVjYTU3NjhlZjY5OTYxZjI3ZDE2Y2U3ZTEyODY1NDk2MjRlMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
-      "https://static.essensworld.com/images/goods/full/perfume-w.png"
+    { id: 11, name: "COCO MADEMOISELLE", brand: "Chanel", price: 1464, stock: true, code: "w117", compareUrl: "https://www.douglas.cz/cs/p/1000722295?variant=103895", compareLabel: "Сравнить цену", image: "https://www.chanel.com/images/t_one/w_0.5,h_0.5,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-default-116420-9601412104222.jpg", gallery: [
+      "https://www.chanel.com/images/t_one/w_0.5,h_0.5,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-default-116420-9601412104222.jpg",
+      "https://www.chanel.com/images/t_one/t_fnbedito/q_auto:good,f_auto,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-alternative-v1-116420-9571452289054.jpg"
     ] },
     { id: 12, name: "J'ADORE", brand: "Dior", price: 1475, stock: true, code: "w118", compareUrl: "https://www.notino.cz/dior/jadore-parfemovana-voda-pro-zeny-7053802/p-16290731/", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/GtDXqj1217956-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxMDUzMDV8aW1hZ2UvanBlZ3xhR0kyTDJnNE5DODJNelU0TURJd01qVXpNamc1TkM5SGRFUlljV294TWpFM09UVTJYekJmWjJ4dlltRnNMbXB3Wnd8NjZkZWNkMmQyMjVjMTRkZTZhMmM3ZTllYzI3MzBkMWJmYmYxNTA2MjQyYjU1OTRjYTgxZjMzZGI4MTY2ZGIyZA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/GtDXqj1217956-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxMDUzMDV8aW1hZ2UvanBlZ3xhR0kyTDJnNE5DODJNelU0TURJd01qVXpNamc1TkM5SGRFUlljV294TWpFM09UVTJYekJmWjJ4dlltRnNMbXB3Wnd8NjZkZWNkMmQyMjVjMTRkZTZhMmM3ZTllYzI3MzBkMWJmYmYxNTA2MjQyYjU1OTRjYTgxZjMzZGI4MTY2ZGIyZA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
@@ -1617,22 +1608,22 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/zLlcsy1031083-0-global.jpg?context=bWFzdGVyfGltYWdlc3wyNDY5MTF8aW1hZ2UvanBlZ3xhR0k0TDJobE55ODJNell5TURjNU16UXpOREUwTWk5NlRHeGpjM2t4TURNeE1EZ3pYekJmWjJ4dlltRnNMbXB3Wnd8NTYwZmExMTA3NWE3Y2Q4MTkzODgwMDU1NWU3NzRlZTZkMDZlZTdjMDQxM2U5YTc2MjEwNjUwMTVjMzRhMjYwOQ&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 42, name: "DEVIL'S INTRIGUE", brand: "Maison", price: 1260, stock: true, code: "w913", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52792.2x.avif", gallery: [
+    { id: 42, name: "DEVIL'S INTRIGUE", brand: "Maison", price: 1260, stock: true, code: "w913", compareUrl: "https://nicheperfumes.net/en/product/devils-intrigue/", compareLabel: "Сравнить цену (EUR)", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52792.2x.avif", gallery: [
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.52792.2x.avif",
       "https://static.essensworld.com//images/goods/galleries/w91350x/w_913.jpg",
       "https://static.essensworld.com/images/goods/full/W_913_01.jpg"
     ] },
-    { id: 43, name: "EX NIHILO BLUE TALISMAN", brand: "Maison", price: 3657, stock: true, code: "w912", heurekaQuery: "ex nihilo blue talisman parfém", image: "https://www.miniparfum.eu/cdn/shop/files/w-ex-nihilo-blue-talisman-eau-de-parfum-50ml_4c2f80e2-4938-492a-bdcb-5292391a5397.webp?v=1748530738&width=1280", gallery: [
+    { id: 43, name: "EX NIHILO BLUE TALISMAN", brand: "Maison", price: 3657, stock: true, code: "w912", compareUrl: "https://www.parfinity.com/en/perfume/ex-nihilo-blue-talisman", compareLabel: "Сравнить цену (EUR)", image: "https://www.miniparfum.eu/cdn/shop/files/w-ex-nihilo-blue-talisman-eau-de-parfum-50ml_4c2f80e2-4938-492a-bdcb-5292391a5397.webp?v=1748530738&width=1280", gallery: [
       "https://www.miniparfum.eu/cdn/shop/files/w-ex-nihilo-blue-talisman-eau-de-parfum-50ml_4c2f80e2-4938-492a-bdcb-5292391a5397.webp?v=1748530738&width=1280",
       "https://static.essensworld.com//images/goods/galleries/w91250xr/w_912.jpg",
       "https://static.essensworld.com/images/goods/full/W_912_01.jpg"
     ] },
-    { id: 44, name: "GYPSY WATER", brand: "Byredo", price: 2200, stock: true, code: "w911", image: "https://cdn.notinoimg.com/detail_main_mq/byredo/7340032806014_01-o/gypsy-water___221101.jpg", gallery: [
+    { id: 44, name: "GYPSY WATER", brand: "Byredo", price: 2200, stock: true, code: "w911", compareUrl: "https://parfemy.heureka.cz/byredo-gypsy-water-parfemovana-voda-unisex-50-ml/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/byredo/7340032806014_01-o/gypsy-water___221101.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/byredo/7340032806014_01-o/gypsy-water___221101.jpg",
       "https://static.essensworld.com//images/goods/galleries/w91150xr/w_911.jpg",
       "https://static.essensworld.com/images/goods/full/W_911_01.jpg"
     ] },
-    { id: 45, name: "BITTER PEACH", brand: "Maison", price: 2438, stock: true, code: "w910", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/TOM_FORD/516585/211033-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
+    { id: 45, name: "BITTER PEACH", brand: "Maison", price: 2438, stock: true, code: "w910", compareUrl: "https://parfemy.heureka.cz/tom-ford-bitter-peach-parfemovana-voda-unisex-50-ml/", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/TOM_FORD/516585/211033-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/TOM_FORD/516585/211033-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com//images/goods/galleries/w91050xr/w_910.jpg",
       "https://static.essensworld.com/images/goods/full/W_910_01.jpg"
@@ -1652,16 +1643,16 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/r/200/goods/galleries/w90450x/w_904%202.jpg",
       "https://static.essensworld.com/images/goods/full/W_904_01.jpg"
     ] },
-    { id: 50, name: "CASSIOPEA", brand: "Tiziana Terenzi", price: 1417, stock: true, code: "w204", image: "https://media.douglas.cz/medias/bym8Md867861-0-global.jpg?context=bWFzdGVyfGltYWdlc3w4ODAyMXxpbWFnZS9qcGVnfGFEUXpMMmhsWlM4ME9EWTNOVEF5T1RReE9EQXhOQzlpZVcwNFRXUTROamM0TmpGZk1GOW5iRzlpWVd3dWFuQm58OTU0NGYwMzgxNDMwMjg3NmU2NGVjM2MzNmI5NDU3YzIyMDRjMDdiZmYwYTE0ZGUyZGU3MGFmMjBjMDUyNmUzMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
+    { id: 50, name: "CASSIOPEA", brand: "Tiziana Terenzi", price: 1417, stock: true, code: "w204", compareUrl: "https://parfemy.heureka.cz/tiziana-terenzi-cassiopea-parfemovana-voda-unisex-100-ml/", compareLabel: "Сравнить цену (100 ml)", image: "https://media.douglas.cz/medias/bym8Md867861-0-global.jpg?context=bWFzdGVyfGltYWdlc3w4ODAyMXxpbWFnZS9qcGVnfGFEUXpMMmhsWlM4ME9EWTNOVEF5T1RReE9EQXhOQzlpZVcwNFRXUTROamM0TmpGZk1GOW5iRzlpWVd3dWFuQm58OTU0NGYwMzgxNDMwMjg3NmU2NGVjM2MzNmI5NDU3YzIyMDRjMDdiZmYwYTE0ZGUyZGU3MGFmMjBjMDUyNmUzMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/bym8Md867861-0-global.jpg?context=bWFzdGVyfGltYWdlc3w4ODAyMXxpbWFnZS9qcGVnfGFEUXpMMmhsWlM4ME9EWTNOVEF5T1RReE9EQXhOQzlpZVcwNFRXUTROamM0TmpGZk1GOW5iRzlpWVd3dWFuQm58OTU0NGYwMzgxNDMwMjg3NmU2NGVjM2MzNmI5NDU3YzIyMDRjMDdiZmYwYTE0ZGUyZGU3MGFmMjBjMDUyNmUzMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/W_907_01.jpg"
     ] },
-    { id: 51, name: "OMNIA CORAL", brand: "Bvlgari", price: 850, stock: true, code: "w203", image: "https://cdn.notinoimg.com/detail_main_hq/bulgari/783320425493_03/omnia-coral___250822.jpg", gallery: [
+    { id: 51, name: "OMNIA CORAL", brand: "Bvlgari", price: 850, stock: true, code: "w203", compareUrl: "https://parfemy.heureka.cz/bvlgari-omnia-coral-toaletni-voda-damska-40-ml/", compareLabel: "Сравнить цену (40 ml)", image: "https://cdn.notinoimg.com/detail_main_hq/bulgari/783320425493_03/omnia-coral___250822.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_hq/bulgari/783320425493_03/omnia-coral___250822.jpg",
       "https://static.essensworld.com/images/r/200/goods/galleries/w20450x/w_203.jpg",
       "https://static.essensworld.com/images/goods/full/W203_01.jpg"
     ] },
-    { id: 52, name: "NOMADE", brand: "Chloé", price: 980, stock: true, code: "w202", image: "https://cdn.notinoimg.com/detail_main_mq/chloe/3614223111565_01-o/nomade___221109.jpg", gallery: [
+    { id: 52, name: "NOMADE", brand: "Chloé", price: 980, stock: true, code: "w202", compareUrl: "https://www.notino.cz/chloe/nomade-parfemovana-voda-pro-zeny/p-11621271/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/chloe/3614223111565_01-o/nomade___221109.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/chloe/3614223111565_01-o/nomade___221109.jpg",
       "https://static.essensworld.com/images/r/200/goods/galleries/w20450x/w_202.jpg",
       "https://static.essensworld.com/images/goods/full/W202_01.jpg"
@@ -1716,7 +1707,7 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/goods/galleries/w19350x/w_193.jpg",
       "https://static.essensworld.com/images/goods/full/W193_01.jpg"
     ] },
-    { id: 63, name: "PARISIENNE", brand: "Yves Laurent", price: 1230, stock: true, code: "w190", image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHLvV7Nin8LS2W_7I6g04Irrbz6rdXzxgYgzVhjgiIwqVCRLeq5L-0ytGBtkyQzC_YgaI4EB0mK-npb6B4P3XrTCRxhNHVpCy76MHCV9Fp0d-xkHettpgViJY", gallery: [
+    { id: 63, name: "PARISIENNE", brand: "Yves Laurent", price: 1230, stock: true, code: "w190", compareUrl: "https://parfemy.heureka.cz/yves-saint-laurent-parisienne-parfemovana-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHLvV7Nin8LS2W_7I6g04Irrbz6rdXzxgYgzVhjgiIwqVCRLeq5L-0ytGBtkyQzC_YgaI4EB0mK-npb6B4P3XrTCRxhNHVpCy76MHCV9Fp0d-xkHettpgViJY", gallery: [
       "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHLvV7Nin8LS2W_7I6g04Irrbz6rdXzxgYgzVhjgiIwqVCRLeq5L-0ytGBtkyQzC_YgaI4EB0mK-npb6B4P3XrTCRxhNHVpCy76MHCV9Fp0d-xkHettpgViJY",
       "https://static.essensworld.com/images/goods/galleries/w19050x/w190.jpg",
       "https://static.essensworld.com/images/goods/full/W190_01.jpg"
@@ -1736,7 +1727,7 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/r/200/goods/galleries/w20450x/w_197.jpg",
       "https://static.essensworld.com/images/goods/full/W197_01.jpg"
     ] },
-    { id: 67, name: "JOY BY DIOR", brand: "Dior", price: 1079, stock: true, code: "w185", image: "https://media.douglas.cz/medias/bDAYzR283735-0-global.png?context=bWFzdGVyfGltYWdlc3wxMjI1NjYyfGltYWdlL3BuZ3xhREE0TDJnNVpDODFNRFEwTmpnMk5qWXhNakkxTkM5aVJFRlplbEl5T0RNM016VmZNRjluYkc5aVlXd3VjRzVufGQ3M2E1OWFlMzJkNDcxODJhZWVkZDVjNmFjY2NiODM1MWI0MGM0MzcwNzE0YmM4Nzc5NWMxMzg3M2EwNDkzMzU&grid=true&transparent=true&imPolicy=grayScaledtransparent&imdensity=1&imwidth=603", gallery: [
+    { id: 67, name: "JOY BY DIOR", brand: "Dior", price: 1079, stock: true, code: "w185", compareUrl: "https://parfemy.heureka.cz/christian-dior-joy-by-dior-parfemovana-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/bDAYzR283735-0-global.png?context=bWFzdGVyfGltYWdlc3wxMjI1NjYyfGltYWdlL3BuZ3xhREE0TDJnNVpDODFNRFEwTmpnMk5qWXhNakkxTkM5aVJFRlplbEl5T0RNM016VmZNRjluYkc5aVlXd3VjRzVufGQ3M2E1OWFlMzJkNDcxODJhZWVkZDVjNmFjY2NiODM1MWI0MGM0MzcwNzE0YmM4Nzc5NWMxMzg3M2EwNDkzMzU&grid=true&transparent=true&imPolicy=grayScaledtransparent&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/bDAYzR283735-0-global.png?context=bWFzdGVyfGltYWdlc3wxMjI1NjYyfGltYWdlL3BuZ3xhREE0TDJnNVpDODFNRFEwTmpnMk5qWXhNakkxTkM5aVJFRlplbEl5T0RNM016VmZNRjluYkc5aVlXd3VjRzVufGQ3M2E1OWFlMzJkNDcxODJhZWVkZDVjNmFjY2NiODM1MWI0MGM0MzcwNzE0YmM4Nzc5NWMxMzg3M2EwNDkzMzU&grid=true&transparent=true&imPolicy=grayScaledtransparent&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/galleries/w18550x/w_185.jpg",
       "https://static.essensworld.com/images/goods/full/W185_01.jpg"
@@ -1771,7 +1762,7 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/0gH0MU279411-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3wxMTAyMjR8aW1hZ2UvanBlZ3xhRGswTDJnNE1DODJOREkwTWpreE5UTXhNVFkwTmk4d1owZ3dUVlV5TnprME1URmZNRjlrWjJ3dFExb3VhbkJufGRkYWQyZTM2YjkyMzdkZmJjMTIxNDA0Mzg2ODljY2VhNWZkNDM1MWI5NGU0NWE4ZmFhNjcwNzU2NzczZmIxMWE&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 75, name: "LA NUIT TRÉSOR NUDE", brand: "Lancôme", price: 895, stock: true, code: "w177", image: "https://static.fann.cz/uploads/varianty/13/97/01/13970-1.jpg", gallery: [
+    { id: 75, name: "LA NUIT TRÉSOR NUDE", brand: "Lancôme", price: 895, stock: true, code: "w177", compareUrl: "https://parfemy.heureka.cz/lancome-la-nuit-tresor-nude-toaletni-voda-damska-50-ml-tester/", compareLabel: "Сравнить цену (50 ml, tester)", image: "https://static.fann.cz/uploads/varianty/13/97/01/13970-1.jpg", gallery: [
       "https://static.fann.cz/uploads/varianty/13/97/01/13970-1.jpg",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
@@ -1863,7 +1854,7 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/YdndWn198566-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3w2MDUwN3xpbWFnZS9qcGVnfGFERTBMMmhrTUM4ME9UZ3dNVFl3TlRRME56Y3hNQzlaWkc1a1YyNHhPVGcxTmpaZk1GOWtaMnd0UTFvdWFuQm58M2E4YjJmNWNmYTY4OTMzYzYyNjNiMWNhY2ZkMTIxZDZiZWI1MTlhOWRiNDMwN2NjMGZhY2VlYzVmZmY1MTcyMA&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 98, name: "CODE", brand: "Giorgio Armani", price: 1000, stock: true, code: "w134", compareUrl: "https://www.notino.cz/armani/code-parfemovana-voda-pro-muze-6385860/p-16260289/?utm_campaign=beed&utm_content=GIOCODM_AEDP07&utm_medium=srovnavac&utm_source=heureka&hgtid=d9cb16de-0e76-4300-8f1b-d36c330c5acc", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_hq/armani/3614273605069_13/code-parfum___230511.jpg", gallery: [
+    { id: 98, name: "CODE", brand: "Giorgio Armani", price: 1000, stock: true, code: "w134", compareUrl: "https://parfemy.heureka.cz/giorgio-armani-code-parfemovana-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_hq/armani/3614273605069_13/code-parfum___230511.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_hq/armani/3614273605069_13/code-parfum___230511.jpg",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
@@ -1887,7 +1878,7 @@ const FRAGRANCES = {
       "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.687.2x.avif",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 105, name: "BRIGHT CRYSTAL", brand: "Versace", price: 700, stock: true, code: "w111", image: "https://cdn.notinoimg.com/detail_main_mq/versace/verbrcw_aedt20_02-o/bright-crystal___121127.jpg", gallery: [
+    { id: 105, name: "BRIGHT CRYSTAL", brand: "Versace", price: 700, stock: true, code: "w111", compareUrl: "https://www.douglas.cz/cs/p/2010006238", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/versace/verbrcw_aedt20_02-o/bright-crystal___121127.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/versace/verbrcw_aedt20_02-o/bright-crystal___121127.jpg",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
@@ -1895,18 +1886,18 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/Uioekx336914-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3w2MDAzN3xpbWFnZS9qcGVnfGFEaGhMMmhpT1M4ME9UZ3lNak16T0RZM09EZ3hOQzlWYVc5bGEzZ3pNelk1TVRSZk1GOWtaMnd0UTFvdWFuQm58OGE3OWFkNDMxMjNiNmVlN2ZlNDllMDJhN2I3NTc4OTA0MzIwM2U2Y2JmMjA1NWQzNTI2Y2IzOTc3YzRiM2FiOQ&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 107, name: "EAU DE PARFUM", brand: "Maison", price: 985, stock: true, code: "w107", image: "https://static.essensworld.com/images/goods/full/perfume-w.png", gallery: [
+    { id: 107, name: "EAU DE PARFUM", brand: "Maison", price: 985, stock: true, code: "w107", compareUrl: "https://parfemy.heureka.cz/chloe-chloe-parfemovana-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://static.essensworld.com/images/goods/full/perfume-w.png", gallery: [
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
     { id: 108, name: "ACQUA DI GIOIA", brand: "Armani", price: 745, stock: true, code: "w106", compareUrl: "https://www.notino.cz/armani/acqua-di-gioia-parfemovana-voda-pro-zeny/p-69886/?utm_campaign=beed&utm_content=GIOADGW_AEDP20&utm_medium=srovnavac&utm_source=heureka&hgtid=d9cb16de-0e76-4300-8f1b-d36c330c5acc", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/EjOrJt530512-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3w0ODQ2N3xpbWFnZS9qcGVnfGFHSTJMMmhqTXk4ME9UYzVOVFUwTVRBd09EUXhOQzlGYWs5eVNuUTFNekExTVRKZk1GOWtaMnd0UTFvdWFuQm58OTY1ZGMyMTE5ZDUxNmFjYTdmOGMzMDYxNGQwNmUyOTc1NmJiN2RhZjRiYTlkY2RmZmUxYTIyMmEwNmRmZGQ0OQ&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603", gallery: [
       "https://media.douglas.cz/medias/EjOrJt530512-0-dgl-CZ.jpg?context=bWFzdGVyfGltYWdlc3w0ODQ2N3xpbWFnZS9qcGVnfGFHSTJMMmhqTXk4ME9UYzVOVFUwTVRBd09EUXhOQzlGYWs5eVNuUTFNekExTVRKZk1GOWtaMnd0UTFvdWFuQm58OTY1ZGMyMTE5ZDUxNmFjYTdmOGMzMDYxNGQwNmUyOTc1NmJiN2RhZjRiYTlkY2RmZmUxYTIyMmEwNmRmZGQ0OQ&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=603",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 109, name: "BE DELICIOUS", brand: "Donna Karan", price: 785, stock: true, code: "w105", image: "https://cdn.notinoimg.com/detail_main_mq/dkny/763511009824x_01-o/be-delicious___130515.jpg", gallery: [
+    { id: 109, name: "BE DELICIOUS", brand: "Donna Karan", price: 785, stock: true, code: "w105", compareUrl: "https://parfemy.heureka.cz/dkny-be-delicious-parfemovana-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/dkny/763511009824x_01-o/be-delicious___130515.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/dkny/763511009824x_01-o/be-delicious___130515.jpg",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 110, name: "LIGHT BLUE", brand: "Dolce & Gabbana", price: 1007, stock: true, code: "w104", compareUrl: "https://parfemy.heureka.cz/dolce-gabbana-light-blue-pour-homme-parfemovana-voda-panska-200-ml_3/#prehled/", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
+    { id: 110, name: "LIGHT BLUE", brand: "Dolce & Gabbana", price: 1007, stock: true, code: "w104", compareUrl: "https://parfemy.heureka.cz/dolce-gabbana-light-blue-toaletni-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] }
@@ -1991,6 +1982,7 @@ function renderDiscountBadge() {
   const badge = document.getElementById('discountBadge');
   const remaining = discountRemainingMs();
   badge.style.display = remaining > 0 ? 'flex' : 'none';
+  badge.parentElement.classList.toggle('has-discount', remaining > 0);
   if (remaining > 0) {
     document.getElementById('discountBadgeTime').textContent = formatCountdown(remaining);
     badge.classList.toggle('urgent', remaining <= 60 * 1000);
@@ -2143,6 +2135,70 @@ function renderList() {
     list.innerHTML = `
       <section class="faq-list" aria-labelledby="faqHeading">
         <h1 id="faqHeading">Часто задаваемые вопросы</h1>
+        <details class="faq-item">
+          <summary>Как правильно выбрать духи?</summary>
+          <p>При выборе духов учитывайте свои предпочтения, стойкость аромата, сезонность и особенности кожи. Лучше сначала протестировать аромат на коже и оценить, как он раскрывается в течение дня.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как долго сохраняется аромат парфюмерии?</summary>
+          <p>Стойкость аромата зависит от его парфюмерной композиции, концентрации ароматических компонентов и индивидуальных особенностей кожи. Эта парфюмерия отличается насыщенностью и хорошей стойкостью, благодаря чему любимый аромат может радовать вас на протяжении многих часов.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Чем отличается парфюмерия от других брендов?</summary>
+          <p>Парфюмерия сочетает тщательно подобранные ароматические композиции, разнообразие парфюмерных направлений и высокую концентрацию ароматических компонентов. В коллекции представлены ароматы для разных предпочтений и случаев жизни.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Подходит ли парфюмерия для ежедневного использования?</summary>
+          <p>Да! В ассортименте есть как лёгкие и ненавязчивые ароматы для повседневного использования, так и более насыщенные композиции для особых случаев. Более того, они стоят в два раза дешевле, что позволяет выбрать не один аромат, а несколько на любой случай жизни.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли найти ароматы для мужчин и женщин?</summary>
+          <p>Да, коллекция включает парфюмерию для женщин и мужчин с разнообразными ароматическими характеристиками — от свежих и лёгких до глубоких и насыщенных.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как правильно наносить парфюмерию?</summary>
+          <p>Рекомендуется наносить аромат на точки пульса: запястья, шею и область за ушами. Для лучшего раскрытия композиции наносите парфюм на чистую кожу и не растирайте его после нанесения.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Почему один и тот же аромат может пахнуть по-разному на разных людях?</summary>
+          <p>Каждая кожа индивидуальна. Температура тела, уровень увлажнённости и особенности кожи могут влиять на раскрытие парфюмерной композиции, поэтому один и тот же аромат может звучать немного по-разному.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли использовать парфюмерию в любое время года?</summary>
+          <p>Конечно! Однако некоторые ароматы особенно хорошо раскрываются в определённые сезоны. Летом часто выбирают свежие и цитрусовые композиции, а осенью и зимой — тёплые, пряные и древесные.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как понять, какие ароматические ноты мне нравятся?</summary>
+          <p>Обратите внимание на ароматы, которые вы уже любите. Если вам нравятся запахи цветов, выбирайте цветочные композиции. Любителям сладких ароматов подойдут ванильные и фруктовые ноты, а ценителям свежести — цитрусовые и акватические.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли купить парфюмерию в подарок?</summary>
+          <p>Безусловно! Парфюмерия — прекрасный подарок для близких. Главное — учитывать вкусовые предпочтения человека. Если вы не уверены в выборе, лучше остановиться на универсальных ароматических композициях. Также мы с радостью упакуем ваш заказ как подарок.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Почему аромат сначала пахнет одним образом, а спустя время меняется?</summary>
+          <p>Это особенность раскрытия парфюмерной композиции. Сначала ощущаются верхние ноты, затем раскрываются ноты сердца, а в завершение проявляются базовые ноты, которые формируют шлейф и характер аромата.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Оставляет ли парфюмерия шлейф?</summary>
+          <p>Шлейф зависит от конкретной ароматической композиции, концентрации и условий использования. Некоторые ароматы оставляют лёгкий и ненавязчивый след, другие отличаются более выраженным и насыщенным звучанием.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как протестировать аромат перед покупкой?</summary>
+          <p>Если вы находитесь в Праге, свяжитесь со мной: мы договоримся о встрече, на которой вы сможете лично познакомиться с ароматами перед покупкой.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Страшно ли у нас заказывать?</summary>
+          <p>Если вы пока не уверены в заказе, попробуйте набор из 10 ароматов по 1,5 мл — он поможет определиться с выбором.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Правда ли, что ароматы похожи на парфюмерию известных брендов?</summary>
+          <p>Да, в ассортименте представлены ароматы, которые по своему характеру, парфюмерному направлению и звучанию напоминают популярные композиции известных парфюмерных домов. Это позволяет подобрать аромат в стиле любимой парфюмерии.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как найти аромат, похожий на мои любимые духи?</summary>
+          <p>Вы можете воспользоваться каталогом ароматов, где представлена информация об ароматических направлениях. Также можно обратиться за консультацией, чтобы подобрать композицию с похожим характером.</p>
+        </details>
         <details class="faq-item">
           <summary>Как оформить заказ?</summary>
           <p>Выберите товар, добавьте его в корзину, укажите email и адрес доставки, затем нажмите «Отправить заказ». Заказ автоматически отправится в магазин. Если автоматическая отправка временно недоступна, появится вариант отправить его вручную.</p>

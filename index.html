@@ -533,6 +533,41 @@
     .view-panel { padding-left: 14px; padding-right: 14px; }
     .sample-set-launch-wrap { padding: 0 14px; }
     main { padding: 6px 14px 100px; }
+    main[data-view="grid"] .product {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      align-items: start;
+      gap: 8px;
+      min-height: 0;
+      padding: 10px;
+    }
+    main[data-view="grid"] .product-thumb,
+    main[data-view="grid"] .flacon {
+      grid-column: 1;
+      grid-row: 1;
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 12px;
+    }
+    main[data-view="grid"] .product > div:nth-child(2) {
+      grid-row: 2;
+    }
+    main[data-view="grid"] .product .name {
+      font-size: 18px;
+    }
+    main[data-view="grid"] .product .brand,
+    main[data-view="grid"] .product .status,
+    main[data-view="grid"] .product .volume {
+      font-size: 12px;
+    }
+    main[data-view="grid"] .product .price {
+      grid-column: 1;
+      grid-row: 3;
+      font-size: 17px;
+    }
+    main[data-view="grid"] .product:not(.out) .price {
+      color: var(--ink);
+    }
     .sheet { padding-left: 16px; padding-right: 16px; }
   }
 

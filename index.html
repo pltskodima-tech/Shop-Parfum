@@ -1240,6 +1240,13 @@
     font-size: 13px;
     line-height: 1.5;
   }
+  .payment-confirmation { display: grid; gap: 12px; }
+  .payment-qr-wrap { justify-self: center; padding: 12px; border-radius: 14px; background: #fff; }
+  .payment-qr { display: block; width: min(220px, 62vw); height: auto; }
+  .payment-detail { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .payment-detail-label { color: var(--ink-soft); font-size: 12px; }
+  .payment-copy { border: 1px solid var(--rule); border-radius: 8px; padding: 7px 9px; background: transparent; color: var(--wine); font: inherit; cursor: pointer; }
+  .payment-summary { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12px; }
   .checkout-email-form {
     display: grid;
     gap: 10px;
@@ -1345,7 +1352,7 @@
 
 <div class="cart-bar" id="cartBar">
   <span>
-    <span>в корзине</span>
+    <span id="cartLabel">в корзине</span>
     <span class="count" id="cartCount">0</span>
     <span class="cart-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1402,6 +1409,7 @@
   <p id="sampleSetStatus" aria-live="polite">Выбрано 0 из 10 ароматов</p>
 </div>
 
+<script src="assets/payment-qr.js"></script>
 <script>
 /* ====== Данные каталога (совпадают с ботом) ====== */
 const CATEGORY_ACCENT = { Women: 'var(--powder)', Luxury: 'var(--brass)', Men: 'var(--sage)', FAQ: 'var(--wine)' };
@@ -1920,6 +1928,10 @@ const sampleSets = [];
 const sampleSetPicks = Array(SAMPLE_SET_QUANTITY).fill('');
 const priceFilter = { min: 0, max: MAX_PRODUCT_PRICE };
 const ORDER_EMAIL = 'pletskodima741@gmail.com';
+const PAYMENT_ACCOUNT = '313335696/0300';
+const PAYMENT_IBAN = 'CZ9703000000000313335696';
+let pendingPayment = null;
+let checkoutSubmitting = false;
 const DELIVERY_OPTIONS = {
   delivery: { label: 'Пункт выдачи Zásilkovna', price: 85 },
   cash: { label: 'Оплата на руки', price: 0 }
@@ -2002,7 +2014,7 @@ setInterval(() => {
     updateCartBar();
     renderList();
     if (selectedProductId !== null) renderProductPrice(PRODUCTS_BY_ID[selectedProductId]);
-    if (document.getElementById('cartSheet').classList.contains('visible')) renderCart();
+    if (!pendingPayment && !checkoutSubmitting && document.getElementById('cartSheet').classList.contains('visible')) renderCart();
   }
   lastDiscountActive = active;
 }, 1000);
@@ -3552,6 +3564,10 @@ function openProduct(id) {
 }
 
 function addToCart(id) {
+  if (pendingPayment || checkoutSubmitting) {
+    alert('Сначала завершите текущий заказ.');
+    return;
+  }
   cart[id] = (cart[id] || 0) + 1;
   updateCartBar();
   hideSheets();
@@ -3610,6 +3626,10 @@ function initializeSampleSetBuilder() {
 }
 
 function addSampleSetToCart() {
+  if (pendingPayment || checkoutSubmitting) {
+    alert('Сначала завершите текущий заказ.');
+    return;
+  }
   const selections = sampleSetPicks.map(id => PRODUCTS_BY_ID[Number(id)]);
   if (selections.length !== SAMPLE_SET_QUANTITY || selections.some(product => !product || !product.stock)) {
     document.getElementById('sampleSetStatus').textContent = 'Выберите 10 ароматов в наличии.';
@@ -3635,9 +3655,10 @@ function cartTotal() {
 function updateCartBar() {
   const count = cartCount();
   const bar = document.getElementById('cartBar');
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartTotal').textContent = cartTotal().toLocaleString('ru-RU') + ' Kč';
-  bar.classList.toggle('visible', count > 0);
+  document.getElementById('cartLabel').textContent = pendingPayment ? 'ожидает оплаты' : 'в корзине';
+  document.getElementById('cartCount').textContent = pendingPayment ? pendingPayment.itemCount : count;
+  document.getElementById('cartTotal').textContent = (pendingPayment ? pendingPayment.total : cartTotal()).toLocaleString('ru-RU') + ' Kč';
+  bar.classList.toggle('visible', count > 0 || Boolean(pendingPayment));
 }
 
 function renderCart() {
@@ -3746,20 +3767,23 @@ function checkout() {
         <label for="websiteInput">Website</label>
         <input id="websiteInput" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <button class="btn btn-primary" id="submitOrderBtn" type="submit">Отправить заказ</button>
+      <p class="checkout-feedback" id="checkoutError" role="alert" hidden></p>
+      <button class="btn btn-primary" id="submitOrderBtn" type="submit">Заказать и получить QR</button>
       <button class="btn checkout-back" id="checkoutBackBtn" type="button">Назад к корзине</button>
     </form>
   `;
 
   const form = footer.querySelector('#checkoutEmailForm');
+  const emailInput = footer.querySelector('#customerEmailInput');
+  emailInput.addEventListener('input', () => emailInput.setCustomValidity(''));
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const emailInput = footer.querySelector('#customerEmailInput');
     const customerEmail = emailInput.value.trim();
     const addressInput = footer.querySelector('#deliveryAddressInput');
     const deliveryAddress = addressInput.value.trim();
     emailInput.value = customerEmail;
     addressInput.value = deliveryAddress;
+    emailInput.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) ? '' : 'Введите полный адрес электронной почты.');
     if (!form.reportValidity()) {
       return;
     }
@@ -3769,13 +3793,61 @@ function checkout() {
   footer.querySelector('#checkoutBackBtn').addEventListener('click', renderCart);
 }
 
+function paymentMessage(items, customerEmail, deliveryAddress) {
+  const fields = [
+    { label: 'EMAIL:', chars: Array.from(customerEmail), text: '', encoded: '', index: 0 },
+    { label: 'ADRESA:', chars: Array.from(deliveryAddress.replace(/\s+/g, ' ').trim()), text: '', encoded: '', index: 0 },
+    { label: 'TOVAR:', chars: Array.from(items.join(', ')), text: '', encoded: '', index: 0 }
+  ];
+  for (const field of fields) {
+    field.encodedChars = field.chars.map(char =>
+      /^[\x20-\x7e]$/.test(char) && char !== '*' && char !== '%'
+        ? char : encodeURIComponent(char).replace(/\*/g, '%2A'));
+  }
+  const fullText = fields.map(field => field.label + field.chars.join('')).join(' ').trimEnd();
+  const fullEncoded = fields.map(field => field.label + field.encodedChars.join('')).join(' ').trimEnd();
+  if (fullEncoded.length <= 60) return { text: fullText, encoded: fullEncoded, shortened: false };
+
+  let remaining = 60 - fields.reduce((length, field) => length + field.label.length, 0) - (fields.length - 1);
+  let advanced;
+  do {
+    advanced = false;
+    for (const field of fields) {
+      if (field.index >= field.chars.length) continue;
+      const encoded = field.encodedChars[field.index];
+      const markerSpace = fields.reduce((length, current) =>
+        length + (current.index + (current === field ? 1 : 0) < current.chars.length ? 3 : 0), 0);
+      if (encoded.length + markerSpace <= remaining) {
+        field.text += field.chars[field.index];
+        field.encoded += encoded;
+        field.index++;
+        remaining -= encoded.length;
+        advanced = true;
+      }
+    }
+  } while (advanced);
+
+  return {
+    text: fields.map(field => field.label + field.text + (field.index < field.chars.length ? '...' : '')).join(' ').trimEnd(),
+    encoded: fields.map(field => field.label + field.encoded + (field.index < field.chars.length ? '...' : '')).join(' ').trimEnd(),
+    shortened: fields.some(field => field.index < field.chars.length)
+  };
+}
+
 async function submitOrder(customerEmail, deliveryAddress, website) {
+  if (checkoutSubmitting || pendingPayment) return;
   const ids = Object.keys(cart).filter(id => cart[id] > 0);
-  const productLines = ids.map(id => {
+  if (!ids.length && !sampleSets.length) {
+    renderCart();
+    return;
+  }
+  const products = ids.map(id => {
     const p = PRODUCTS_BY_ID[id];
     const qty = cart[id];
-    return `${p.name} (${p.brand}) x${qty} —     ${(unitPrice(p) * qty).toLocaleString('ru-RU')} Kč`;
+    return { name: p.name, brand: p.brand, quantity: qty, total: unitPrice(p) * qty };
   });
+  const productLines = products.map(item =>
+    `${item.name} (${item.brand}) x${item.quantity} — ${item.total.toLocaleString('ru-RU')} Kč`);
   const sampleSetLines = sampleSets.map(set => {
     const names = set.map(id => {
       const p = PRODUCTS_BY_ID[id];
@@ -3784,15 +3856,37 @@ async function submitOrder(customerEmail, deliveryAddress, website) {
     return `Набор пробников 1 мл (10 шт.): ${names} — ${(SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE).toLocaleString('ru-RU')} Kč`;
   });
   const lines = productLines.concat(sampleSetLines);
-  const total = cartTotalWithShipping();
   const shipping = DELIVERY_OPTIONS[selectedDelivery];
+  const total = products.reduce((sum, item) => sum + item.total, 0) +
+    sampleSets.length * SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE + shipping.price;
+  const itemCount = cartCount();
+  const paymentReference = String(Math.floor(10000000 + Math.random() * 90000000));
   const orderItemsText = [
     ...lines,
     `Доставка: ${shipping.label} (${shipping.price ? shipping.price.toLocaleString('ru-RU') + ' Kč' : 'бесплатно'})`,
-    `Итого: ${total.toLocaleString('ru-RU')} Kč`
+    `Итого: ${total.toLocaleString('ru-RU')} Kč`,
+    `Variabilní symbol: ${paymentReference}`
   ].join('\n');
 
   const footer = document.getElementById('cartFooter');
+  let message;
+  let qrDataUrl;
+  try {
+    if (typeof window.createPaymentQrDataUrl !== 'function') throw new Error('QR generator unavailable');
+    const messageItems = products.map(item => `${item.quantity}x ${item.name}`);
+    if (sampleSets.length) messageItems.push(`${sampleSets.length}x NABOR PROBNIKU`);
+    message = paymentMessage(messageItems, customerEmail, deliveryAddress);
+    const payload = `SPD*1.0*ACC:${PAYMENT_IBAN}*AM:${total.toFixed(2)}*CC:CZK*X-VS:${paymentReference}*MSG:${message.encoded}`;
+    qrDataUrl = window.createPaymentQrDataUrl(payload);
+  } catch (error) {
+    console.error('Payment QR creation failed:', error);
+    const errorElement = document.getElementById('checkoutError');
+    errorElement.hidden = false;
+    errorElement.textContent = 'Не удалось создать QR-код. Обновите страницу и попробуйте снова.';
+    return;
+  }
+  checkoutSubmitting = true;
+  document.querySelectorAll('#cartRows button').forEach(button => { button.disabled = true; });
   footer.innerHTML = '<p class="checkout-feedback">Отправляем заказ…</p>';
 
   const orderText = [
@@ -3809,25 +3903,72 @@ async function submitOrder(customerEmail, deliveryAddress, website) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ customerEmail, deliveryAddress, orderItemsText, website })
     });
-    const result = await response.json().catch(() => ({}));
+    const result = await response.json();
     if (!response.ok || result.ok !== true) {
       throw new Error(result.error || `Order request failed with status ${response.status}`);
     }
 
-    footer.innerHTML = `<p class="checkout-feedback">Заказ отправлен на ${ORDER_EMAIL}. Мы свяжемся с вами по адресу ${customerEmail}.</p>`;
-    Object.keys(cart).forEach(id => delete cart[id]);
-    sampleSets.length = 0;
-    updateCartBar();
   } catch (error) {
     console.error('Automatic order email failed:', error);
+    checkoutSubmitting = false;
+    document.querySelectorAll('#cartRows button').forEach(button => { button.disabled = false; });
     renderOrderFallback(footer, orderText);
+    return;
   }
+
+  pendingPayment = { total, itemCount, paymentReference, qrDataUrl, message, orderText };
+  Object.keys(cart).forEach(id => delete cart[id]);
+  sampleSets.length = 0;
+  checkoutSubmitting = false;
+  updateCartBar();
+  renderPaymentConfirmation(pendingPayment);
+}
+
+function renderPaymentConfirmation(order) {
+  const rows = document.getElementById('cartRows');
+  const footer = document.getElementById('cartFooter');
+  rows.innerHTML = `
+    <section class="payment-confirmation" aria-labelledby="paymentHeading">
+      <h3 id="paymentHeading">Заказ отправлен продавцу</h3>
+      <div class="payment-qr-wrap"><img class="payment-qr" src="${order.qrDataUrl}" alt="QR-код оплаты ${order.total.toFixed(2)} чешских крон"></div>
+      <p class="checkout-feedback">Откройте приложение банка, выберите оплату по QR-коду и проверьте данные перед подтверждением. Оплату продавец проверит вручную.</p>
+      <div class="payment-detail"><span class="payment-detail-label">Сумма</span><strong>${order.total.toLocaleString('ru-RU')} Kč</strong><button type="button" class="payment-copy" data-copy-value="${order.total.toFixed(2)}">Копировать</button></div>
+      <div class="payment-detail"><span class="payment-detail-label">Счёт</span><strong>${PAYMENT_ACCOUNT}</strong><button type="button" class="payment-copy" data-copy-value="${PAYMENT_ACCOUNT}">Копировать</button></div>
+      <div class="payment-detail"><span class="payment-detail-label">IBAN</span><strong>${PAYMENT_IBAN}</strong><button type="button" class="payment-copy" data-copy-value="${PAYMENT_IBAN}">Копировать</button></div>
+      <div class="payment-detail"><span class="payment-detail-label">Variabilní symbol</span><strong>${order.paymentReference}</strong><button type="button" class="payment-copy" data-copy-value="${order.paymentReference}">Копировать</button></div>
+      <div class="payment-detail"><span class="payment-detail-label">Сообщение к платежу</span><strong id="paymentMessage"></strong></div>
+      ${order.message.shortened ? '<p class="checkout-feedback">Часть email, адреса или товаров не поместилась в сообщение к платежу. Полные данные заказа отправлены продавцу.</p>' : ''}
+      <p class="checkout-feedback">Если QR не считывается, переведите сумму вручную и укажите variabilní symbol.</p>
+      <strong>Данные заказа</strong>
+      <div class="payment-summary" id="paymentOrderSummary"></div>
+      <p class="checkout-feedback" id="paymentCopyFeedback" role="status"></p>
+    </section>
+  `;
+  rows.querySelector('#paymentMessage').textContent = order.message.text;
+  rows.querySelector('#paymentOrderSummary').textContent = order.orderText;
+  rows.querySelectorAll('[data-copy-value]').forEach(button => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue);
+        rows.querySelector('#paymentCopyFeedback').textContent = 'Скопировано.';
+      } catch (error) {
+        console.error('Payment detail copy failed:', error);
+        rows.querySelector('#paymentCopyFeedback').textContent = 'Не удалось скопировать. Можно переписать данные вручную.';
+      }
+    });
+  });
+  footer.innerHTML = '<button type="button" class="btn" id="newOrderBtn">Вернуться к покупкам</button>';
+  footer.querySelector('#newOrderBtn').addEventListener('click', () => {
+    pendingPayment = null;
+    updateCartBar();
+    hideSheets();
+  });
 }
 
 function renderOrderFallback(footer, orderText) {
   const mailtoUrl = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Новый заказ ESSENS')}&body=${encodeURIComponent(orderText)}`;
   footer.innerHTML = `
-    <p class="checkout-feedback">Не удалось отправить заказ автоматически. Откройте почту или скопируйте заказ и отправьте его на ${ORDER_EMAIL}.</p>
+    <p class="checkout-feedback">Не удалось подтвердить отправку заказа. Проверьте почту, прежде чем отправлять повторно. Можно открыть почту или скопировать заказ и отправить его на ${ORDER_EMAIL}.</p>
     <a id="openOrderEmailBtn" class="btn btn-primary checkout-email-link">Открыть почту</a>
     <textarea id="orderTextPreview" class="checkout-order-preview" aria-label="Текст заказа" readonly></textarea>
   `;
@@ -3841,6 +3982,7 @@ function showSheet(id) {
   document.getElementById(id).classList.add('visible');
 }
 function hideSheets() {
+  if (checkoutSubmitting) return;
   document.getElementById('overlay').classList.remove('visible');
   document.getElementById('productSheet').classList.remove('visible');
   document.getElementById('cartSheet').classList.remove('visible');
@@ -3857,7 +3999,9 @@ document.getElementById('pAddBtn').addEventListener('click', () => {
   if (selectedProductId !== null) addToCart(selectedProductId);
 });
 document.getElementById('cartBar').addEventListener('click', () => {
-  renderCart();
+  if (checkoutSubmitting) return;
+  if (pendingPayment) renderPaymentConfirmation(pendingPayment);
+  else renderCart();
   showSheet('cartSheet');
 });
 

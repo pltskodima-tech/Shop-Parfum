@@ -1111,6 +1111,22 @@
   .btn-disabled { background: var(--rule); color: var(--ink-soft); }
 
   /* cart sheet */
+  @media (max-width: 600px) {
+    #cartSheet {
+      --paper: #E1D7CC;
+      --paper-raised: #EAE2D9;
+      --ink: #261D19;
+      --ink-soft: #5A514B;
+      --rule: rgba(38, 29, 25, 0.16);
+      --wine: #5D2A36;
+      --wine-deep: #49212B;
+      --brass: #70562F;
+      --cart-discount-color: #5D2A36;
+      background: var(--paper-raised);
+      color: var(--ink);
+      color-scheme: light;
+    }
+  }
   #cartSheet h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 24px;
@@ -3774,7 +3790,7 @@ function renderCart() {
   rows.innerHTML = productRows + sampleSetRows;
 
   footer.innerHTML = `
-            <div id="cartDiscountTimer" style="margin:8px 0;font-size:13px;font-weight:600;color:#ffd9a0;">${cartDiscountText()}</div>
+            <div id="cartDiscountTimer" style="margin:8px 0;font-size:13px;font-weight:600;color:var(--cart-discount-color, #ffd9a0);">${cartDiscountText()}</div>
             <div id="cartDeliveryOptions" class="delivery-options"></div>
     <div class="cart-total">
       <span>Итого</span>

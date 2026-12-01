@@ -16,11 +16,11 @@
     --ink: #261D19;
     --ink-soft: #5A514B;
     --rule: rgba(38, 29, 25, 0.16);
-    --wine: #5D2A36;
-    --wine-deep: #49212B;
-    --brass: #8B7043;
+    --wine: #2B3F5C;
+    --wine-deep: #1F2F47;
+    --brass: #B08D57;
     --sage: #586750;
-    --powder: #8A5D68;
+    --powder: #5F7796;
     --out-of-stock: #AFA297;
     color-scheme: light;
   }
@@ -31,11 +31,11 @@
       --ink: #F1E9DD;
       --ink-soft: #B8AA98;
       --rule: rgba(241, 233, 221, 0.14);
-      --wine: #C97C8E;
-      --wine-deep: #A85F72;
+      --wine: #7C98C4;
+      --wine-deep: #6483B3;
       --brass: #D3B36B;
       --sage: #93A67F;
-      --powder: #D189A0;
+      --powder: #8FA8CC;
       --out-of-stock: #6B6259;
       color-scheme: dark;
     }
@@ -46,11 +46,11 @@
     --ink: #F1E9DD;
     --ink-soft: #B8AA98;
     --rule: rgba(241, 233, 221, 0.14);
-    --wine: #C97C8E;
-    --wine-deep: #A85F72;
+    --wine: #7C98C4;
+    --wine-deep: #6483B3;
     --brass: #D3B36B;
     --sage: #93A67F;
-    --powder: #D189A0;
+    --powder: #8FA8CC;
     --out-of-stock: #6B6259;
     color-scheme: dark;
   }
@@ -192,10 +192,10 @@
     top: 50%;
     transform: translateY(-50%);
     height: 3px;
-    background: rgba(93, 42, 54, 0.5);
+    background: rgba(43, 63, 92, 0.5);
     border-radius: 999px;
     transition: left 0.18s ease, width 0.18s ease;
-    box-shadow: 0 0 0 1px rgba(93, 42, 54, 0.12);
+    box-shadow: 0 0 0 1px rgba(43, 63, 92, 0.12);
     z-index: 1;
   }
   .dual-range input[type="range"] {
@@ -256,8 +256,8 @@
     transition: all 0.18s ease;
   }
   .sort-btn.active {
-    background: rgba(93, 42, 54, 0.2);
-    border-color: rgba(93, 42, 54, 0.35);
+    background: rgba(43, 63, 92, 0.2);
+    border-color: rgba(43, 63, 92, 0.35);
     color: var(--ink);
   }
 
@@ -299,8 +299,8 @@
     transition: all 0.18s ease;
   }
   .zodiac-chip.active {
-    background: rgba(93, 42, 54, 0.2);
-    border-color: rgba(93, 42, 54, 0.35);
+    background: rgba(43, 63, 92, 0.2);
+    border-color: rgba(43, 63, 92, 0.35);
     color: var(--ink);
   }
   .view-btn {
@@ -317,8 +317,8 @@
     transition: all 0.18s ease;
   }
   .view-btn.active {
-    background: rgba(93, 42, 54, 0.16);
-    border-color: rgba(93, 42, 54, 0.35);
+    background: rgba(43, 63, 92, 0.16);
+    border-color: rgba(43, 63, 92, 0.35);
     color: var(--ink);
   }
   .sample-set-launch-wrap {
@@ -748,11 +748,11 @@
     gap: 2px;
     padding: 6px 10px 7px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #ff2d55, #ff7a00);
+    background: linear-gradient(135deg, #C0452F, #D9603F);
     color: #fff;
     text-align: center;
     line-height: 1.1;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.3), 0 6px 18px rgba(255, 45, 85, 0.5);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.3), 0 6px 18px rgba(192, 69, 47, 0.5);
     pointer-events: none;
     animation: badgePulse 1.2s ease-in-out infinite;
   }
@@ -785,7 +785,7 @@
     font-variant-numeric: tabular-nums;
   }
   #discountBadge.urgent {
-    background: linear-gradient(135deg, #d90429, #ff2d55);
+    background: linear-gradient(135deg, #A33A27, #C0452F);
     animation: badgePulse 0.6s ease-in-out infinite, badgeShake 2s ease-in-out infinite;
   }
   @keyframes badgePulse {
@@ -958,7 +958,7 @@
     padding: 5px 7px;
     border-radius: 999px;
     border: 1px solid var(--rule);
-    background: rgba(93, 42, 54, 0.06);
+    background: rgba(43, 63, 92, 0.06);
     color: var(--ink);
     white-space: nowrap;
   }
@@ -1184,8 +1184,8 @@
   .btn-primary:active { background: var(--wine-deep); }
   .btn-disabled { background: var(--rule); color: var(--ink-soft); }
   @media (max-width: 600px) {
-    #pAddBtn.btn-primary { background: #A23F59; }
-    #pAddBtn.btn-primary:active { background: #8F374D; }
+    #pAddBtn.btn-primary { background: #C0452F; }
+    #pAddBtn.btn-primary:active { background: #A33A27; }
   }
 
   /* cart sheet */
@@ -1196,10 +1196,10 @@
       --ink: #261D19;
       --ink-soft: #5A514B;
       --rule: rgba(38, 29, 25, 0.16);
-      --wine: #5D2A36;
-      --wine-deep: #49212B;
+      --wine: #2B3F5C;
+      --wine-deep: #1F2F47;
       --brass: #70562F;
-      --cart-discount-color: #5D2A36;
+      --cart-discount-color: #C0452F;
       background: var(--paper-raised);
       color: var(--ink);
       color-scheme: light;
@@ -1285,8 +1285,8 @@
     text-align: left;
   }
   .delivery-option.active {
-    border-color: rgba(93, 42, 54, 0.45);
-    background: rgba(93, 42, 54, 0.08);
+    border-color: rgba(43, 63, 92, 0.45);
+    background: rgba(43, 63, 92, 0.08);
   }
   .delivery-option span {
     flex: 1;

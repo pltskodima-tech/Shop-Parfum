@@ -103,6 +103,7 @@
   nav.tabs::-webkit-scrollbar { display: none; }
   .sort-panel[hidden],
   .view-panel[hidden],
+  .zodiac-wrap[hidden],
   .filter-wrap[hidden] { display: none !important; }
   nav.tabs button {
     background: none;
@@ -264,6 +265,43 @@
     display: flex;
     gap: 8px;
     padding: 12px 20px 0;
+  }
+  .zodiac-wrap {
+    padding: 14px 20px 0;
+  }
+  .zodiac-title {
+    margin: 0 0 8px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .zodiac-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .zodiac-chips::-webkit-scrollbar { display: none; }
+  .zodiac-chip {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .zodiac-chip.active {
+    background: rgba(93, 42, 54, 0.2);
+    border-color: rgba(93, 42, 54, 0.35);
+    color: var(--ink);
   }
   .view-btn {
     flex: 1;
@@ -530,6 +568,7 @@
     nav.tabs { gap: 18px; padding-left: 14px; padding-right: 14px; }
     .filter-wrap,
     .sort-panel,
+    .zodiac-wrap,
     .view-panel { padding-left: 14px; padding-right: 14px; }
     .sample-set-launch-wrap { padding: 0 14px; }
     main { padding: 6px 14px 100px; }
@@ -1372,6 +1411,11 @@
   <button type="button" class="view-btn" data-view="scroll">Листать</button>
 </div>
 
+<div class="zodiac-wrap" id="zodiacWrap">
+  <p class="zodiac-title">Знак зодиака</p>
+  <div class="zodiac-chips" id="zodiacChips"></div>
+</div>
+
 <div class="filter-wrap">
   <div class="filter-panel">
     <div class="filter-header">
@@ -1455,8 +1499,8 @@
 <script src="assets/payment-qr.js"></script>
 <script>
 /* ====== Данные каталога (совпадают с ботом) ====== */
-const CATEGORY_ACCENT = { Women: 'var(--powder)', Luxury: 'var(--brass)', Men: 'var(--sage)', FAQ: 'var(--wine)' };
-const CATEGORY_LABEL = { Women: 'Women', Luxury: 'Luxury', Men: 'Men', FAQ: 'Часто задаваемые вопросы' };
+const CATEGORY_ACCENT = { Women: 'var(--powder)', Luxury: 'var(--brass)', Men: 'var(--sage)', Zodiac: 'var(--wine)', FAQ: 'var(--wine)' };
+const CATEGORY_LABEL = { Women: 'Women', Luxury: 'Luxury', Men: 'Men', Zodiac: 'Гороскопы', FAQ: 'Часто задаваемые вопросы' };
 
 const FRAGRANCES = {
   Luxury: [
@@ -1965,6 +2009,11 @@ const MAX_PRODUCT_PRICE = Math.max(...Object.values(FRAGRANCES).flat().map(p => 
 /* ====== Состояние ====== */
 let currentCategory = 'Women';
 let priceSort = 'asc';
+let zodiacFilter = 'aries';
+
+function productCategory(p) {
+  return Object.keys(FRAGRANCES).find(cat => FRAGRANCES[cat].includes(p));
+}
 let listView = 'grid';
 let selectedProductId = null;
 const cart = {}; // id -> qty
@@ -2101,6 +2150,28 @@ function renderDeliveryOptions(targetId, name) {
   });
 }
 
+const ZODIAC_SIGNS = [
+  { key: 'aries', label: '♈ Овен', ids: [8, 16, 18, 21, 22, 25, 31, 33, 38, 65, 80, 104] },
+  { key: 'taurus', label: '♉ Телец', ids: [1, 2, 10, 12, 15, 70, 74, 75, 84, 91, 96, 144] },
+  { key: 'gemini', label: '♊ Близнецы', ids: [24, 27, 36, 46, 57, 66, 83, 86, 99, 105, 106, 109] },
+  { key: 'cancer', label: '♋ Рак', ids: [30, 40, 53, 55, 58, 60, 69, 72, 76, 81, 82, 107] },
+  { key: 'leo', label: '♌ Лев', ids: [5, 7, 13, 19, 54, 64, 67, 87, 89, 90, 97, 142, 143] },
+  { key: 'virgo', label: '♍ Дева', ids: [11, 20, 26, 28, 29, 32, 34, 39, 63, 77, 94, 98, 100, 102] },
+  { key: 'libra', label: '♎ Весы', ids: [9, 12, 17, 23, 35, 56, 61, 62, 71, 78, 79, 108, 110] },
+  { key: 'scorpio', label: '♏ Скорпион', ids: [3, 4, 6, 10, 41, 42, 49, 73, 88, 92, 93, 95] },
+  { key: 'sagittarius', label: '♐ Стрелец', ids: [2, 37, 43, 44, 45, 48, 50, 51, 52, 68, 85] },
+  { key: 'capricorn', label: '♑ Козерог', ids: [1, 9, 10, 17, 23, 26, 29, 39, 41, 59, 94] },
+  { key: 'aquarius', label: '♒ Водолей', ids: [14, 28, 32, 37, 46, 57, 59, 66, 69, 83, 85] },
+  { key: 'pisces', label: '♓ Рыбы', ids: [35, 40, 44, 51, 58, 68, 71, 84, 99, 103, 108, 110] }
+];
+
+function renderZodiacControls() {
+  const chips = document.getElementById('zodiacChips');
+  chips.innerHTML = ZODIAC_SIGNS.map(s =>
+    `<button type="button" class="zodiac-chip ${s.key === zodiacFilter ? 'active' : ''}" data-zodiac="${s.key}">${s.label}</button>`
+  ).join('');
+}
+
 function renderSortControls() {
   document.querySelectorAll('.sort-btn').forEach(btn => {
     const isActive = btn.dataset.sort === priceSort;
@@ -2127,7 +2198,7 @@ function flaconSVG(color) {
 /* ====== Рендер ====== */
 function renderTabs() {
   const tabs = document.getElementById('tabs');
-  const orderedCategories = ['Women', 'Luxury', 'Men', 'FAQ'];
+  const orderedCategories = ['Women', 'Luxury', 'Men', 'Zodiac', 'FAQ'];
   tabs.innerHTML = orderedCategories.map(cat => `
     <button data-cat="${cat}" class="${cat === currentCategory ? 'active' : ''}" style="--accent:${CATEGORY_ACCENT[cat]}">
       ${CATEGORY_LABEL[cat]}
@@ -2183,6 +2254,7 @@ function renderList() {
   const isFaq = currentCategory === 'FAQ';
   document.getElementById('sortPanel').hidden = isFaq;
   document.getElementById('viewPanel').hidden = isFaq;
+  document.getElementById('zodiacWrap').hidden = currentCategory !== 'Zodiac';
   document.querySelector('.filter-wrap').hidden = isFaq;
   list.dataset.view = isFaq ? 'faq' : listView;
 
@@ -2288,10 +2360,15 @@ function renderList() {
   }
 
   const accent = CATEGORY_ACCENT[currentCategory];
-  const sortedProducts = [...FRAGRANCES[currentCategory]].sort((a, b) =>
+  const isZodiac = currentCategory === 'Zodiac';
+  const zodiacIds = isZodiac ? new Set(ZODIAC_SIGNS.find(s => s.key === zodiacFilter).ids) : null;
+  const sourceProducts = isZodiac ? Object.values(FRAGRANCES).flat() : FRAGRANCES[currentCategory];
+  const sortedProducts = [...sourceProducts].sort((a, b) =>
     priceSort === 'desc' ? unitPrice(b) - unitPrice(a) : unitPrice(a) - unitPrice(b)
   );
-  const visibleProducts = sortedProducts.filter(p => p.price >= priceFilter.min && p.price <= priceFilter.max);
+  const visibleProducts = sortedProducts.filter(p =>
+    p.price >= priceFilter.min && p.price <= priceFilter.max && (!zodiacIds || zodiacIds.has(p.id))
+  );
 
   if (!visibleProducts.length) {
     list.innerHTML = '<div class="empty-state">По вашему диапазону цен ничего не найдено.</div>';
@@ -2299,7 +2376,7 @@ function renderList() {
   }
 
   list.innerHTML = visibleProducts.map(p => {
-    const gender = currentCategory === 'Women' ? 'Women' : currentCategory === 'Men' ? 'Men' : '';
+    const gender = productCategory(p) === 'Women' ? 'Women' : productCategory(p) === 'Men' ? 'Men' : '';
     const cardTheme = productCardTheme(p);
     const hasDiscount = discountRemainingMs() > 0 && isDiscountEligible(p);
     return `
@@ -2388,7 +2465,7 @@ function renderProductVisual(product) {
 
   visual.innerHTML = `
     <div class="product-gallery-wrap">
-      ${flaconSVG(CATEGORY_ACCENT[currentCategory])}
+      ${flaconSVG(CATEGORY_ACCENT[productCategory(product)])}
     </div>
   `;
 }
@@ -2397,7 +2474,7 @@ function openProduct(id) {
   const p = PRODUCTS_BY_ID[id];
   selectedProductId = id;
   document.getElementById('pBrand').textContent = p.brand;
-  const genderLabel = currentCategory === 'Women' ? 'Women' : currentCategory === 'Men' ? 'Men' : '';
+  const genderLabel = productCategory(p) === 'Women' ? 'Women' : productCategory(p) === 'Men' ? 'Men' : '';
   document.getElementById('pGender').textContent = genderLabel;
   document.getElementById('pGender').style.display = genderLabel ? 'inline-block' : 'none';
   document.getElementById('pName').textContent = p.name;
@@ -4142,6 +4219,14 @@ document.getElementById('resetPriceFilter').addEventListener('click', () => {
   renderList();
 });
 
+document.getElementById('zodiacChips').addEventListener('click', event => {
+  const chip = event.target.closest('.zodiac-chip');
+  if (!chip) return;
+  zodiacFilter = chip.dataset.zodiac;
+  renderZodiacControls();
+  renderList();
+});
+
 document.querySelectorAll('.sort-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     priceSort = btn.dataset.sort;
@@ -4168,6 +4253,7 @@ try {
 
 initializeSampleSetBuilder();
 renderTabs();
+renderZodiacControls();
 renderSortControls();
 renderViewControls();
 renderPriceFilter();

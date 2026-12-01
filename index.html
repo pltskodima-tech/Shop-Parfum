@@ -4015,10 +4015,9 @@ function checkout() {
   footer.querySelector('#checkoutBackBtn').addEventListener('click', renderCart);
 }
 
-function paymentMessage(items, customerEmail, deliveryAddress) {
+function paymentMessage(items, customerEmail) {
   const fields = [
     { label: 'EMAIL:', chars: Array.from(customerEmail), text: '', encoded: '', index: 0 },
-    { label: 'ADRESA:', chars: Array.from(deliveryAddress.replace(/\s+/g, ' ').trim()), text: '', encoded: '', index: 0 },
     { label: 'TOVAR:', chars: Array.from(items.join(', ')), text: '', encoded: '', index: 0 }
   ];
   for (const field of fields) {
@@ -4098,7 +4097,7 @@ async function submitOrder(customerEmail, deliveryAddress, website) {
     if (typeof window.createPaymentQrDataUrl !== 'function') throw new Error('QR generator unavailable');
     const messageItems = products.map(item => `${item.quantity}x ${item.name}`);
     if (sampleSets.length) messageItems.push(`${sampleSets.length}x NABOR PROBNIKU`);
-    message = paymentMessage(messageItems, customerEmail, deliveryAddress);
+    message = paymentMessage(messageItems, customerEmail);
     const payload = `SPD*1.0*ACC:${PAYMENT_IBAN}*AM:${total.toFixed(2)}*CC:CZK*X-VS:${paymentReference}*MSG:${message.encoded}`;
     qrDataUrl = window.createPaymentQrDataUrl(payload);
   } catch (error) {
@@ -4160,7 +4159,7 @@ function renderPaymentConfirmation(order) {
       <div class="payment-detail"><span class="payment-detail-label">IBAN</span><strong>${PAYMENT_IBAN}</strong><button type="button" class="payment-copy" data-copy-value="${PAYMENT_IBAN}">Копировать</button></div>
       <div class="payment-detail"><span class="payment-detail-label">Variabilní symbol</span><strong>${order.paymentReference}</strong><button type="button" class="payment-copy" data-copy-value="${order.paymentReference}">Копировать</button></div>
       <div class="payment-detail"><span class="payment-detail-label">Сообщение к платежу</span><strong id="paymentMessage"></strong></div>
-      ${order.message.shortened ? '<p class="checkout-feedback">Часть email, адреса или товаров не поместилась в сообщение к платежу. Полные данные заказа отправлены продавцу.</p>' : ''}
+      ${order.message.shortened ? '<p class="checkout-feedback">Часть email или товаров не поместилась в сообщение к платежу. Полные данные заказа отправлены продавцу.</p>' : ''}
       <p class="checkout-feedback">Если QR не считывается, переведите сумму вручную и укажите variabilní symbol.</p>
       <strong>Данные заказа</strong>
       <div class="payment-summary" id="paymentOrderSummary"></div>

@@ -1274,10 +1274,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border: 1px solid var(--rule);
+    border: 1.5px solid rgba(43, 63, 92, 0.35);
     border-radius: 12px;
-    background: rgba(40, 28, 20, 0.02);
-    padding: 12px 14px;
+    background: #FFFFFF;
+    padding: 14px 16px;
     width: 100%;
     cursor: pointer;
     color: var(--ink);
@@ -1285,19 +1285,21 @@
     text-align: left;
   }
   .delivery-option.active {
-    border-color: rgba(43, 63, 92, 0.45);
-    background: rgba(43, 63, 92, 0.08);
+    border-color: #2B3F5C;
+    background: #2B3F5C;
   }
   .delivery-option span {
     flex: 1;
-    font-size: 14px;
-    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    color: #1F2A3A;
   }
   .delivery-option strong {
-    font-size: 12px;
-    color: var(--ink-soft);
-    font-weight: 600;
+    font-size: 15px;
+    color: #2B3F5C;
+    font-weight: 700;
   }
+  .delivery-option.active span, .delivery-option.active strong { color: #FFFFFF; }
   .cart-total {
     display: flex; justify-content: space-between; align-items: baseline;
     padding: 16px 0 20px;

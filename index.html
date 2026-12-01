@@ -1300,6 +1300,21 @@
     font-weight: 700;
   }
   .delivery-option.active span, .delivery-option.active strong { color: #FFFFFF; }
+  .gift-wrap-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -8px 0 18px;
+    padding: 14px 16px;
+    border: 1.5px solid rgba(43, 63, 92, 0.35);
+    border-radius: 12px;
+    background: #FFFFFF;
+    cursor: pointer;
+  }
+  .gift-wrap-option.active { border-color: #2B3F5C; background: #EAF0F8; }
+  .gift-wrap-option input { width: 22px; height: 22px; accent-color: #2B3F5C; flex: none; }
+  .gift-wrap-option span { flex: 1; font-size: 16px; font-weight: 600; color: #1F2A3A; }
+  .gift-wrap-option strong { font-size: 15px; font-weight: 700; color: #2B3F5C; }
   .cart-total {
     display: flex; justify-content: space-between; align-items: baseline;
     padding: 16px 0 20px;
@@ -2034,6 +2049,8 @@ const DELIVERY_OPTIONS = {
   cash: { label: 'Оплата с рук в руки', price: 115 }
 };
 const FREE_DELIVERY_MIN_ITEMS = 2;
+const GIFT_WRAP_PRICE = 100;
+let giftWrap = false;
 let selectedDelivery = 'delivery';
 
 /* ====== Скидка на товары дороже порога: таймер стартует при первом заходе ====== */
@@ -2133,7 +2150,7 @@ function shippingPrice() {
 }
 
 function cartTotalWithShipping() {
-  return cartTotal() + shippingPrice();
+  return cartTotal() + shippingPrice() + (giftWrap ? GIFT_WRAP_PRICE : 0);
 }
 
 function renderDeliveryOptions(targetId, name) {
@@ -3912,6 +3929,11 @@ function renderCart() {
   footer.innerHTML = `
             <div id="cartDiscountTimer" style="margin:8px 0;font-size:13px;font-weight:600;color:var(--cart-discount-color, #ffd9a0);">${cartDiscountText()}</div>
             <div id="cartDeliveryOptions" class="delivery-options"></div>
+    <label class="gift-wrap-option ${giftWrap ? 'active' : ''}">
+      <input type="checkbox" id="giftWrapInput" ${giftWrap ? 'checked' : ''}>
+      <span>🎁 Подарочная упаковка</span>
+      <strong>${GIFT_WRAP_PRICE} Kč</strong>
+    </label>
     <div class="cart-total">
       <span>Итого</span>
       <strong>${cartTotalWithShipping().toLocaleString('ru-RU')} Kč</strong>
@@ -3919,6 +3941,10 @@ function renderCart() {
     <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
   `;
   renderDeliveryOptions('cartDeliveryOptions');
+  document.getElementById('giftWrapInput').addEventListener('change', event => {
+    giftWrap = event.target.checked;
+    renderCart();
+  });
 
   rows.querySelectorAll('button').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -4050,12 +4076,13 @@ async function submitOrder(customerEmail, deliveryAddress, website) {
   const lines = productLines.concat(sampleSetLines);
   const shipping = { label: DELIVERY_OPTIONS[selectedDelivery].label, price: shippingPrice() };
   const total = products.reduce((sum, item) => sum + item.total, 0) +
-    sampleSets.length * SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE + shipping.price;
+    sampleSets.length * SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE + shipping.price + (giftWrap ? GIFT_WRAP_PRICE : 0);
   const itemCount = cartCount();
   const paymentReference = String(Math.floor(10000000 + Math.random() * 90000000));
   const orderItemsText = [
     ...lines,
     `Доставка: ${shipping.label} (${shipping.price ? shipping.price.toLocaleString('ru-RU') + ' Kč' : 'бесплатно'})`,
+    ...(giftWrap ? [`Подарочная упаковка: ${GIFT_WRAP_PRICE} Kč`] : []),
     `Итого: ${total.toLocaleString('ru-RU')} Kč`,
     `Variabilní symbol: ${paymentReference}`
   ].join('\n');

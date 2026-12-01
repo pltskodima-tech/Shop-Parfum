@@ -1363,8 +1363,8 @@
 </div>
 
 <div class="sort-panel" id="sortPanel">
-  <button type="button" class="sort-btn active" data-sort="desc">От большего</button>
-  <button type="button" class="sort-btn" data-sort="asc">От меньшего</button>
+  <button type="button" class="sort-btn" data-sort="desc">От большего</button>
+  <button type="button" class="sort-btn active" data-sort="asc">От меньшего</button>
 </div>
 
 <div class="view-panel" id="viewPanel">
@@ -1964,7 +1964,7 @@ const MAX_PRODUCT_PRICE = Math.max(...Object.values(FRAGRANCES).flat().map(p => 
 
 /* ====== Состояние ====== */
 let currentCategory = 'Women';
-let priceSort = 'desc';
+let priceSort = 'asc';
 let listView = 'grid';
 let selectedProductId = null;
 const cart = {}; // id -> qty
@@ -2289,7 +2289,7 @@ function renderList() {
 
   const accent = CATEGORY_ACCENT[currentCategory];
   const sortedProducts = [...FRAGRANCES[currentCategory]].sort((a, b) =>
-    priceSort === 'desc' ? b.price - a.price : a.price - b.price
+    priceSort === 'desc' ? unitPrice(b) - unitPrice(a) : unitPrice(a) - unitPrice(b)
   );
   const visibleProducts = sortedProducts.filter(p => p.price >= priceFilter.min && p.price <= priceFilter.max);
 

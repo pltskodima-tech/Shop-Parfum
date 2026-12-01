@@ -2033,6 +2033,7 @@ const DELIVERY_OPTIONS = {
   delivery: { label: 'Пункт выдачи Zásilkovna', price: 85 },
   cash: { label: 'Оплата с рук в руки', price: 115 }
 };
+const FREE_DELIVERY_MIN_ITEMS = 2;
 let selectedDelivery = 'delivery';
 
 /* ====== Скидка на товары дороже порога: таймер стартует при первом заходе ====== */
@@ -2122,8 +2123,13 @@ function cartDiscountText() {
   return ms > 0 ? `−${GLOBAL_DISCOUNT.percent}% на товары дороже ${GLOBAL_DISCOUNT.minPrice} Kč — ещё ${formatCountdown(ms)}` : '';
 }
 
+function deliveryCost(key) {
+  const orderedItems = Object.values(cart).reduce((a, b) => a + b, 0) + sampleSets.length;
+  return orderedItems >= FREE_DELIVERY_MIN_ITEMS ? 0 : DELIVERY_OPTIONS[key].price;
+}
+
 function shippingPrice() {
-  return DELIVERY_OPTIONS[selectedDelivery].price;
+  return deliveryCost(selectedDelivery);
 }
 
 function cartTotalWithShipping() {
@@ -2137,7 +2143,7 @@ function renderDeliveryOptions(targetId, name) {
   container.innerHTML = Object.entries(DELIVERY_OPTIONS).map(([key, option]) => `
     <button type="button" class="delivery-option ${selectedDelivery === key ? 'active' : ''}" data-delivery="${key}">
       <span>${option.label}</span>
-      <strong>${option.price.toLocaleString('ru-RU')} Kč</strong>
+      <strong>${deliveryCost(key) ? deliveryCost(key).toLocaleString('ru-RU') + ' Kč' : 'Бесплатно'}</strong>
     </button>
   `).join('');
 
@@ -2350,7 +2356,7 @@ function renderList() {
         </details>
         <details class="faq-item">
           <summary>Сколько стоит доставка?</summary>
-          <p>Доставка в пункт выдачи Zásilkovna стоит 85 Kč. Адрес пункта укажите при оформлении заказа. Вариант «Оплата с рук в руки» стоит 115 Kč.</p>
+          <p>Доставка в пункт выдачи Zásilkovna стоит 85 Kč. Адрес пункта укажите при оформлении заказа. Вариант «Оплата с рук в руки» стоит 115 Kč. При заказе от 2 товаров доставка бесплатная.</p>
         </details>
         <details class="faq-item">
           <summary>Можно ли заказать несколько товаров?</summary>
@@ -4042,7 +4048,7 @@ async function submitOrder(customerEmail, deliveryAddress, website) {
     return `Набор пробников 1 мл (10 шт.): ${names} — ${(SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE).toLocaleString('ru-RU')} Kč`;
   });
   const lines = productLines.concat(sampleSetLines);
-  const shipping = DELIVERY_OPTIONS[selectedDelivery];
+  const shipping = { label: DELIVERY_OPTIONS[selectedDelivery].label, price: shippingPrice() };
   const total = products.reduce((sum, item) => sum + item.total, 0) +
     sampleSets.length * SAMPLE_SET_QUANTITY * SAMPLE_UNIT_PRICE + shipping.price;
   const itemCount = cartCount();

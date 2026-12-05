@@ -885,6 +885,20 @@
     overflow-y: auto;
   }
   .sheet.visible { transform: translateY(0); }
+  #productSheet .product-back {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    z-index: 1;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: var(--wine);
+    color: #fff;
+    font: 600 14px 'Work Sans', sans-serif;
+    cursor: pointer;
+  }
+  #productSheet .product-back:active { background: var(--wine-deep); }
   .sheet .handle {
     width: 36px; height: 4px;
     background: var(--rule);
@@ -1476,6 +1490,7 @@
 <div class="overlay" id="overlay"></div>
 
 <div class="sheet" id="productSheet">
+  <button class="product-back" id="productBackBtn" type="button" aria-label="Назад в каталог">← Назад</button>
   <div class="handle"></div>
   <div class="product-visual" id="productVisual"></div>
   <p class="p-brand" id="pBrand"></p>
@@ -4212,6 +4227,7 @@ function hideSheets() {
 }
 
 document.getElementById('overlay').addEventListener('click', hideSheets);
+document.getElementById('productBackBtn').addEventListener('click', hideSheets);
 document.getElementById('openSampleSetBtn').addEventListener('click', () => {
   initializeSampleSetBuilder();
   showSheet('sampleSetSheet');

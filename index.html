@@ -1483,7 +1483,7 @@
 </div>
 
 <div class="search-wrap" id="searchWrap">
-  <input class="search-input" id="productSearch" type="search" placeholder="Найти аромат или бренд" aria-label="Поиск по названию аромата или бренду">
+  <input class="search-input" id="productSearch" type="search" placeholder="Название, бренд или код" aria-label="Поиск по названию, бренду или коду в выбранном разделе">
 </div>
 
 <div class="filter-wrap">
@@ -2465,7 +2465,7 @@ function renderList() {
     p.price >= priceFilter.min &&
     p.price <= priceFilter.max &&
     (!zodiacIds || zodiacIds.has(p.id)) &&
-    (!searchQuery || `${p.brand} ${p.name}`.toLocaleLowerCase('ru-RU').includes(searchQuery))
+    (!searchQuery || `${p.brand} ${p.name} ${providedProductCode(p)}`.toLocaleLowerCase('ru-RU').includes(searchQuery))
   );
 
   if (!visibleProducts.length) {

@@ -731,6 +731,13 @@
     font-weight: 600;
     line-height: 1.15;
   }
+  .product .product-code {
+    display: block;
+    margin-top: 3px;
+    color: var(--wine);
+    font-size: 11px;
+    font-weight: 600;
+  }
   .product .status {
     font-size: 11.5px;
     margin-top: 3px;
@@ -950,6 +957,12 @@
     margin: 0 0 10px;
     line-height: 1.1;
     color: #f3ece4;
+  }
+  #productSheet .p-code {
+    margin: -4px 0 10px;
+    color: var(--brass);
+    font-size: 13px;
+    font-weight: 600;
   }
   #productSheet .p-price {
     font-family: 'Cormorant Garamond', serif;
@@ -1518,6 +1531,7 @@
   <p class="p-brand" id="pBrand"></p>
   <span class="p-gender" id="pGender"></span>
   <p class="p-name serif" id="pName"></p>
+  <p class="p-code" id="pCode" hidden></p>
   <p class="p-price serif" id="pPrice"></p>
   <p id="pDiscount" style="display:none;margin:0 0 10px;font-size:13px;font-weight:600;color:#ffd9a0;"></p>
   <p class="p-note">Цена ниже, потому что это другой флакон — вы платите за запах, а не за бренд.</p>
@@ -2062,7 +2076,19 @@ const FRAGRANCES = {
 };
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
+const PROVIDED_PRODUCT_CODES = new Set([
+  'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
+  'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
+  'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
+  'm050', 'm049', 'm048', 'm047', 'm046', 'm045', 'm042', 'm041', 'm040', 'm034',
+  'm029', 'm025', 'm024', 'm022', 'm016', 'm015', 'm008', 'm007', 'm003', 'm001'
+]);
 const MAX_PRODUCT_PRICE = Math.max(...Object.values(FRAGRANCES).flat().map(p => p.price));
+
+function providedProductCode(product) {
+  return PROVIDED_PRODUCT_CODES.has(product.code) ? product.code : '';
+}
 
 /* ====== Состояние ====== */
 let currentCategory = 'Women';
@@ -2451,6 +2477,7 @@ function renderList() {
     const gender = productCategory(p) === 'Women' ? 'Women' : productCategory(p) === 'Men' ? 'Men' : '';
     const cardTheme = productCardTheme(p);
     const hasDiscount = discountRemainingMs() > 0 && isDiscountEligible(p);
+    const productCode = providedProductCode(p);
     return `
       <div class="product ${p.stock ? '' : 'out'} ${p.name === 'EX NIHILO BLUE TALISMAN' ? 'blue-talisman' : ''} ${p.name === 'BITTER PEACH' ? 'bitter-peach' : ''} ${p.name === 'DELINA' ? 'delina' : ''}" style="--card-bg:${cardTheme.background}; --card-border:${cardTheme.border};" data-id="${p.id}">
         ${p.image
@@ -2459,6 +2486,7 @@ function renderList() {
         <div>
           <span class="brand">${p.brand}</span>
           <span class="name">${p.name}</span>
+          ${productCode ? `<span class="product-code">Код: ${productCode}</span>` : ''}
           ${gender ? `<span class="gender">${gender}</span>` : ''}
           <div class="status">${p.stock ? '· В наличии' : '· Нет в наличии'}</div>
           <div class="volume">50 ml</div>
@@ -2550,6 +2578,10 @@ function openProduct(id) {
   document.getElementById('pGender').textContent = genderLabel;
   document.getElementById('pGender').style.display = genderLabel ? 'inline-block' : 'none';
   document.getElementById('pName').textContent = p.name;
+  const productCode = providedProductCode(p);
+  const productCodeEl = document.getElementById('pCode');
+  productCodeEl.textContent = productCode ? `Код: ${productCode}` : '';
+  productCodeEl.hidden = !productCode;
   startDiscountTimer();
   renderProductPrice(p);
   renderProductVisual(p);

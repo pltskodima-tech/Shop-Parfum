@@ -95,13 +95,19 @@
   /* ---------- Tabs ---------- */
   nav.tabs {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
     padding: 12px 20px 8px;
+  }
+  nav.tabs .tab-row {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs .tab-row::-webkit-scrollbar { display: none; }
   .sort-panel[hidden],
   .view-panel[hidden],
   .zodiac-wrap[hidden],
@@ -2292,15 +2298,23 @@ function flaconSVG(color) {
 /* ====== Рендер ====== */
 function renderTabs() {
   const tabs = document.getElementById('tabs');
-  const orderedCategories = ['Women', 'Luxury', 'Men', 'Zodiac', 'FAQ'];
-  tabs.innerHTML = orderedCategories.map(cat => `
-    <button data-cat="${cat}" class="${cat === currentCategory ? 'active' : ''}" style="--accent:${CATEGORY_ACCENT[cat]}">
-      ${CATEGORY_LABEL[cat]}
-    </button>
+  const categoryRows = [['Women', 'Luxury'], ['Men', 'Zodiac', 'FAQ']];
+  tabs.innerHTML = categoryRows.map(row => `
+    <div class="tab-row">
+      ${row.map(cat => `
+        <button data-cat="${cat}" class="${cat === currentCategory ? 'active' : ''}" style="--accent:${CATEGORY_ACCENT[cat]}">
+          ${CATEGORY_LABEL[cat]}
+        </button>
+      `).join('')}
+    </div>
   `).join('');
   const activeTab = tabs.querySelector(`[data-cat="${currentCategory}"]`);
-  if (activeTab) {
-    tabs.scrollLeft = Math.max(0, activeTab.offsetLeft + activeTab.offsetWidth - tabs.clientWidth);
+  const activeRow = activeTab && activeTab.closest('.tab-row');
+  if (activeTab && activeRow) {
+    activeRow.scrollLeft = Math.max(
+      0,
+      activeTab.getBoundingClientRect().right - activeRow.getBoundingClientRect().right + activeRow.scrollLeft
+    );
   }
   tabs.querySelectorAll('button').forEach(btn => {
     btn.addEventListener('click', () => {

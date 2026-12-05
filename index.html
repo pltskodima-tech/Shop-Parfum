@@ -104,6 +104,7 @@
   .sort-panel[hidden],
   .view-panel[hidden],
   .zodiac-wrap[hidden],
+  .search-wrap[hidden],
   .filter-wrap[hidden] { display: none !important; }
   nav.tabs button {
     background: none;
@@ -129,6 +130,22 @@
   .filter-wrap {
     padding: 16px 20px 0;
   }
+  .search-wrap {
+    padding: 16px 20px 0;
+  }
+  .search-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--paper-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  .search-input::placeholder { color: var(--ink-soft); }
   .filter-panel {
     background: rgba(88, 76, 68, 0.08);
     border: 1px solid var(--rule);
@@ -570,6 +587,7 @@
     .sort-panel,
     .zodiac-wrap,
     .view-panel { padding-left: 14px; padding-right: 14px; }
+    .search-wrap { padding-left: 14px; padding-right: 14px; }
     .sample-set-launch-wrap { padding: 0 14px; }
     main { padding: 6px 14px 100px; }
     main[data-view="grid"] .product {
@@ -1451,6 +1469,10 @@
   <div class="zodiac-chips" id="zodiacChips"></div>
 </div>
 
+<div class="search-wrap" id="searchWrap">
+  <input class="search-input" id="productSearch" type="search" placeholder="Найти аромат или бренд" aria-label="Поиск по названию аромата или бренду">
+</div>
+
 <div class="filter-wrap">
   <div class="filter-panel">
     <div class="filter-header">
@@ -2046,6 +2068,7 @@ const MAX_PRODUCT_PRICE = Math.max(...Object.values(FRAGRANCES).flat().map(p => 
 let currentCategory = 'Women';
 let priceSort = 'asc';
 let zodiacFilter = 'aries';
+let productSearchQuery = '';
 
 function productCategory(p) {
   return Object.keys(FRAGRANCES).find(cat => FRAGRANCES[cat].includes(p));
@@ -2299,6 +2322,7 @@ function renderList() {
   document.getElementById('sortPanel').hidden = isFaq;
   document.getElementById('viewPanel').hidden = isFaq;
   document.getElementById('zodiacWrap').hidden = currentCategory !== 'Zodiac';
+  document.getElementById('searchWrap').hidden = isFaq;
   document.querySelector('.filter-wrap').hidden = isFaq;
   list.dataset.view = isFaq ? 'faq' : listView;
 
@@ -2410,12 +2434,16 @@ function renderList() {
   const sortedProducts = [...sourceProducts].sort((a, b) =>
     priceSort === 'desc' ? unitPrice(b) - unitPrice(a) : unitPrice(a) - unitPrice(b)
   );
+  const searchQuery = productSearchQuery.trim().toLocaleLowerCase('ru-RU');
   const visibleProducts = sortedProducts.filter(p =>
-    p.price >= priceFilter.min && p.price <= priceFilter.max && (!zodiacIds || zodiacIds.has(p.id))
+    p.price >= priceFilter.min &&
+    p.price <= priceFilter.max &&
+    (!zodiacIds || zodiacIds.has(p.id)) &&
+    (!searchQuery || `${p.brand} ${p.name}`.toLocaleLowerCase('ru-RU').includes(searchQuery))
   );
 
   if (!visibleProducts.length) {
-    list.innerHTML = '<div class="empty-state">По вашему диапазону цен ничего не найдено.</div>';
+    list.innerHTML = `<div class="empty-state">${searchQuery ? 'По вашему запросу ничего не найдено.' : 'По вашему диапазону цен ничего не найдено.'}</div>`;
     return;
   }
 
@@ -4245,6 +4273,11 @@ document.getElementById('cartBar').addEventListener('click', () => {
 
 const minPriceRange = document.getElementById('minPriceRange');
 const maxPriceRange = document.getElementById('maxPriceRange');
+
+document.getElementById('productSearch').addEventListener('input', event => {
+  productSearchQuery = event.target.value;
+  renderList();
+});
 
 minPriceRange.addEventListener('input', (event) => {
   const nextMin = Number(event.target.value);

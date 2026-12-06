@@ -2110,13 +2110,18 @@ const FRAGRANCES = {
       "https://i.pinimg.com/1200x/40/3c/d8/403cd811f0499b336745287b745dcb58.jpg",
       "https://static.essensworld.com//images/goods/galleries/w21050x/w_210.jpg",
       "https://static.essensworld.com/images/goods/full/W_210_01.jpg"
+    ] },
+    { id: 113, name: "SCARLET POPPY", brand: "Jo Malone London", price: 1450, stock: true, isNew: true, code: "w209", compareUrl: "https://www.douglas.cz/cs/p/5009082000", compareLabel: "Сравнить цену", image: "https://media.douglas.cz/medias/hDDc5Y1286217-2-global.jpg?context=bWFzdGVyfGltYWdlc3wyODE5NzV8aW1hZ2UvanBlZ3xhR1JsTDJnd055ODNPVGcxT0RnMU5qRTJOVFF3Tmk5b1JFUmpOVmt4TWpnMk1qRTNYekpmWjJ4dlltRnNMbXB3Wnd8YTYxODdiNjkxZTgxMWU5ZDEwYzg3ZWI1MjA2ZDZjYzQzZTE0M2Y1MDVjNmQzYjc0MDFhMjA0YTI0MTA5MGMzNQ&grid=true&imdensity=1&imwidth=603", gallery: [
+      "https://media.douglas.cz/medias/hDDc5Y1286217-2-global.jpg?context=bWFzdGVyfGltYWdlc3wyODE5NzV8aW1hZ2UvanBlZ3xhR1JsTDJnd055ODNPVGcxT0RnMU5qRTJOVFF3Tmk5b1JFUmpOVmt4TWpnMk1qRTNYekpmWjJ4dlltRnNMbXB3Wnd8YTYxODdiNjkxZTgxMWU5ZDEwYzg3ZWI1MjA2ZDZjYzQzZTE0M2Y1MDVjNmQzYjc0MDFhMjA0YTI0MTA5MGMzNQ&grid=true&imdensity=1&imwidth=603",
+      "https://static.essensworld.com//images/goods/galleries/w20950x/w_209.jpg",
+      "https://static.essensworld.com/images/goods/full/W_209_01.jpg"
     ] }
   ],
 };
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
-  'w211', 'w210', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w211', 'w210', 'w209', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
@@ -2640,7 +2645,15 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'BIANCO LATTE') {
+  if (p.name === 'SCARLET POPPY') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> амбретта</div>
+      <div><strong>Ноты сердца:</strong> корень ириса, инжир, мак</div>
+      <div><strong>Базовые ноты:</strong> бобы тонка, гелиотроп, ячмень</div>
+      <div><strong>Тип аромата:</strong> цветочный</div>
+      <div><strong>Сезон:</strong> ❄️ зима, 🌼 весна, 🍂 осень</div>
+    `;
+  } else if (p.name === 'BIANCO LATTE') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> мёд, анис, карамель</div>
       <div><strong>Ноты сердца:</strong> молочные ноты, шоколад, жасмин</div>

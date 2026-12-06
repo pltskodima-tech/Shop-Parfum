@@ -636,6 +636,7 @@
   }
 
   .product {
+    position: relative;
     display: grid;
     grid-template-columns: 46px 1fr auto;
     gap: 14px;
@@ -644,6 +645,19 @@
     border-bottom: 1px solid var(--rule);
     cursor: pointer;
     transition: transform 0.16s ease;
+  }
+  .product-new-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #2B3F5C;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
   }
   .product:hover {
     box-shadow: 0 10px 22px rgba(32, 20, 14, 0.16);
@@ -2079,7 +2093,7 @@ const FRAGRANCES = {
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
     ] },
-    { id: 111, name: "PURE POISON", brand: "Dior", price: 1695, stock: true, code: "w211", compareUrl: "https://www.notino.cz/dior/pure-poison-parfemovana-voda-pro-zeny/p-60584/", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/3d/31/d9/3d31d9c88729471f9f6243e80d200625.jpg", gallery: [
+    { id: 111, name: "PURE POISON", brand: "Dior", price: 1695, stock: true, isNew: true, code: "w211", compareUrl: "https://www.notino.cz/dior/pure-poison-parfemovana-voda-pro-zeny/p-60584/", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/3d/31/d9/3d31d9c88729471f9f6243e80d200625.jpg", gallery: [
       "https://i.pinimg.com/736x/3d/31/d9/3d31d9c88729471f9f6243e80d200625.jpg",
       "https://static.essensworld.com//images/goods/galleries/w21150x/w_211.jpg",
       "https://static.essensworld.com/images/goods/full/W_211_01.jpg"
@@ -2512,6 +2526,7 @@ function renderList() {
           <div class="volume">50 ml</div>
         </div>
         <div class="price">${hasDiscount ? `<s style="opacity:.5;font-size:.8em;margin-right:4px;">${p.price.toLocaleString('ru-RU')}</s>` : ''}${unitPrice(p).toLocaleString('ru-RU')} Kč${hasDiscount ? ` <span style="font-size:.7em;color:var(--wine);">−${GLOBAL_DISCOUNT.percent}%</span>` : ''}</div>
+        ${p.isNew ? '<span class="product-new-badge">Новинка</span>' : ''}
       </div>
     `;
   }).join('');

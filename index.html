@@ -382,6 +382,12 @@
     font-size: 13px;
     line-height: 1.5;
   }
+  .sample-set-search-note {
+    margin: 6px 0 14px;
+    color: #f3ece4;
+    font-size: 12px;
+    line-height: 1.4;
+  }
   .sample-set-picks {
     display: grid;
     gap: 9px;
@@ -1580,6 +1586,8 @@
   <div class="handle"></div>
   <h2 class="sample-set-heading">Соберите набор пробников</h2>
   <p class="sample-set-note">Выберите 10 ароматов. Каждый пробник — 1 мл и стоит 50 Kč. Пакетики по 5 мл пока недоступны.</p>
+  <input class="search-input" id="sampleSetSearch" type="search" placeholder="Поиск по названию, бренду или коду" aria-label="Поиск ароматов для пробников">
+  <p class="sample-set-search-note" id="sampleSetSearchStatus" aria-live="polite">Поиск фильтрует все списки, выбранные ароматы сохраняются.</p>
   <div class="sample-set-picks" id="sampleSetPicks"></div>
   <div class="cart-total sample-set-total">
     <span>10 пробников по 1 мл</span>
@@ -3932,6 +3940,37 @@ function initializeSampleSetBuilder() {
     .flat()
     .filter(product => product.stock)
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const search = document.getElementById('sampleSetSearch');
+  const searchStatus = document.getElementById('sampleSetSearchStatus');
+
+  function filterSampleOptions() {
+    const query = search.value.trim().toLocaleLowerCase('ru-RU');
+    const matches = availableProducts.filter(product =>
+      `${product.brand} ${product.name} ${providedProductCode(product)}`.toLocaleLowerCase('ru-RU').includes(query)
+    );
+    searchStatus.textContent = query && !matches.length
+      ? 'Ароматы не найдены. Проверьте запрос или очистите поиск.'
+      : 'Поиск фильтрует все списки, выбранные ароматы сохраняются.';
+    picksContainer.querySelectorAll('select').forEach((select, index) => {
+      const selectedId = sampleSetPicks[index];
+      const products = availableProducts.filter(product =>
+        matches.includes(product) || String(product.id) === selectedId
+      );
+      select.replaceChildren();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Выберите аромат';
+      select.appendChild(placeholder);
+      products.forEach(product => {
+        const option = document.createElement('option');
+        option.value = String(product.id);
+        option.textContent = `${product.brand} — ${product.name}`;
+        select.appendChild(option);
+      });
+      select.value = selectedId;
+    });
+  }
+  search.addEventListener('input', filterSampleOptions);
 
   for (let index = 0; index < SAMPLE_SET_QUANTITY; index++) {
     const row = document.createElement('div');
@@ -3945,18 +3984,6 @@ function initializeSampleSetBuilder() {
     select.id = `samplePick${index}`;
     select.setAttribute('aria-label', `Аромат ${index + 1}`);
 
-    const placeholder = document.createElement('option');
-    placeholder.value = '';
-    placeholder.textContent = 'Выберите аромат';
-    select.appendChild(placeholder);
-
-    availableProducts.forEach(product => {
-      const option = document.createElement('option');
-      option.value = String(product.id);
-      option.textContent = `${product.brand} — ${product.name}`;
-      select.appendChild(option);
-    });
-
     select.addEventListener('change', () => {
       sampleSetPicks[index] = select.value;
       updateSampleSetStatus();
@@ -3966,6 +3993,7 @@ function initializeSampleSetBuilder() {
     picksContainer.appendChild(row);
   }
 
+  filterSampleOptions();
   updateSampleSetStatus();
 }
 
@@ -3982,7 +4010,9 @@ function addSampleSetToCart() {
 
   sampleSets.push(sampleSetPicks.map(Number));
   sampleSetPicks.fill('');
-  document.querySelectorAll('#sampleSetPicks select').forEach(select => { select.value = ''; });
+  const search = document.getElementById('sampleSetSearch');
+  search.value = '';
+  search.dispatchEvent(new Event('input'));
   updateSampleSetStatus();
   updateCartBar();
   hideSheets();

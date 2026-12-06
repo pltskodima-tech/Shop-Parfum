@@ -2078,13 +2078,18 @@ const FRAGRANCES = {
     { id: 110, name: "LIGHT BLUE", brand: "Dolce & Gabbana", price: 1007, stock: true, code: "w104", compareUrl: "https://parfemy.heureka.cz/dolce-gabbana-light-blue-toaletni-voda-damska-50-ml/", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit", gallery: [
       "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/D/DOLCE___GABBANA/811527/399144-media_swatch-0.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
       "https://static.essensworld.com/images/goods/full/perfume-w.png"
+    ] },
+    { id: 111, name: "PURE POISON", brand: "Dior", price: 1695, stock: true, code: "w211", compareUrl: "https://www.notino.cz/dior/pure-poison-parfemovana-voda-pro-zeny/p-60584/", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/3d/31/d9/3d31d9c88729471f9f6243e80d200625.jpg", gallery: [
+      "https://i.pinimg.com/736x/3d/31/d9/3d31d9c88729471f9f6243e80d200625.jpg",
+      "https://static.essensworld.com//images/goods/galleries/w21150x/w_211.jpg",
+      "https://static.essensworld.com/images/goods/full/W_211_01.jpg"
     ] }
   ],
 };
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
-  'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w211', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
@@ -2607,7 +2612,15 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'BLEU DE CHANEL') {
+  if (p.name === 'PURE POISON') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> жасмин, бергамот, фруктовые ноты</div>
+      <div><strong>Ноты сердца:</strong> жасмин, гардения, цветочные ноты</div>
+      <div><strong>Базовые ноты:</strong> мускус, древесные ноты, амбра</div>
+      <div><strong>Тип аромата:</strong> восточный, цветочный</div>
+      <div><strong>Сезон:</strong> ❄️ зима, 🌼 весна, 🍂 осень</div>
+    `;
+  } else if (p.name === 'BLEU DE CHANEL') {
     productDescription.innerHTML = `
       <p>Аромат, олицетворяющий силу и независимость.</p>
       <div><strong>Верхние ноты:</strong> лимон, апельсин, грейпфрут, розовый перец, ментол, мускатный орех</div>

@@ -2115,13 +2115,18 @@ const FRAGRANCES = {
       "https://media.douglas.cz/medias/hDDc5Y1286217-2-global.jpg?context=bWFzdGVyfGltYWdlc3wyODE5NzV8aW1hZ2UvanBlZ3xhR1JsTDJnd055ODNPVGcxT0RnMU5qRTJOVFF3Tmk5b1JFUmpOVmt4TWpnMk1qRTNYekpmWjJ4dlltRnNMbXB3Wnd8YTYxODdiNjkxZTgxMWU5ZDEwYzg3ZWI1MjA2ZDZjYzQzZTE0M2Y1MDVjNmQzYjc0MDFhMjA0YTI0MTA5MGMzNQ&grid=true&imdensity=1&imwidth=603",
       "https://static.essensworld.com//images/goods/galleries/w20950x/w_209.jpg",
       "https://static.essensworld.com/images/goods/full/W_209_01.jpg"
+    ] },
+    { id: 114, name: "GODDESS", brand: "Burberry", price: 745, stock: true, isNew: true, code: "w208", compareUrl: "https://www.notino.cz/burberry/goddess-parfemovana-voda-plnitelna-pro-zeny/p-16193701/", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/fe/44/9e/fe449e5aedb49b7bfe68949e063651eb.jpg", gallery: [
+      "https://i.pinimg.com/736x/fe/44/9e/fe449e5aedb49b7bfe68949e063651eb.jpg",
+      "https://static.essensworld.com//images/goods/galleries/w20850x/w_208.jpg",
+      "https://static.essensworld.com/images/goods/full/W_208_01.jpg"
     ] }
   ],
 };
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
-  'w211', 'w210', 'w209', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w211', 'w210', 'w209', 'w208', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
@@ -2645,7 +2650,15 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'SCARLET POPPY') {
+  if (p.name === 'GODDESS') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> ваниль, лаванда, какао, имбирь</div>
+      <div><strong>Ноты сердца:</strong> ваниль, икра</div>
+      <div><strong>Базовые ноты:</strong> ваниль</div>
+      <div><strong>Тип аромата:</strong> восточный</div>
+      <div><strong>Сезон:</strong> ❄️ зима, 🌼 весна, 🍂 осень</div>
+    `;
+  } else if (p.name === 'SCARLET POPPY') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> амбретта</div>
       <div><strong>Ноты сердца:</strong> корень ириса, инжир, мак</div>

@@ -1652,6 +1652,11 @@ const FRAGRANCES = {
     ] },
   ],
   Men: [
+    { id: 116, name: "PARADIGME", brand: "Prada", price: 1595, stock: true, isNew: true, code: "m051", compareUrl: "https://www.sephora.cz/p/paradigme-le-parfum---parfemovana-voda-P1000214806.html", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/1200x/5c/c7/96/5cc796aeed4dbdeef920d9833ab4439f.jpg", gallery: [
+      "https://i.pinimg.com/1200x/5c/c7/96/5cc796aeed4dbdeef920d9833ab4439f.jpg",
+      "https://static.essensworld.com/images/r/200/goods/galleries/m05150x/m_051.jpg",
+      "https://static.essensworld.com/images/goods/full/M_051_01.jpg"
+    ] },
     { id: 115, name: "SCANDAL POUR HOMME", brand: "Jean Paul Gaultier", price: 949, stock: true, isNew: true, code: "m053", compareUrl: "https://www.douglas.cz/cs/p/5010037066", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/01/4c/d2/014cd271402f8888a53b336709a2eb54.jpg", gallery: [
       "https://i.pinimg.com/736x/01/4c/d2/014cd271402f8888a53b336709a2eb54.jpg",
       "https://static.essensworld.com/images/r/200/goods/galleries/m05350x/m_053.jpg",
@@ -2655,7 +2660,14 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'SCANDAL POUR HOMME') {
+  if (p.name === 'PARADIGME') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> бергамот, герань, лавандин, ананас</div>
+      <div><strong>Ноты сердца:</strong> ирис, жасмин</div>
+      <div><strong>Базовые ноты:</strong> амбра, бобы тонка, ваниль, лабданум, бальзамические ноты</div>
+      <div><strong>Сезон:</strong> 🍂 прохладная осень, 🌼 тёплая весна или отпуск у моря</div>
+    `;
+  } else if (p.name === 'SCANDAL POUR HOMME') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> лаванда, мускатный шалфей, апельсин, мандарин</div>
       <div><strong>Ноты сердца:</strong> карамель, бобы тонка, жасмин</div>

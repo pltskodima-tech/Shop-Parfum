@@ -1806,6 +1806,11 @@ const FRAGRANCES = {
     ] },
   ],
   Women: [
+    { id: 117, name: "GOOD GIRL BLUSH", brand: "Carolina Herrera", price: 1595, stock: true, isNew: true, code: "w207", compareUrl: "https://www.sephora.cz/p/good-girl-blush---parfemova-voda-P10047537.html", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/b9/81/48/b981480d25389244bb0c2e5965ef4551.jpg", gallery: [
+      "https://i.pinimg.com/736x/b9/81/48/b981480d25389244bb0c2e5965ef4551.jpg",
+      "https://static.essensworld.com//images/goods/galleries/w20750x/w_207.jpg",
+      "https://static.essensworld.com/images/goods/full/W_207_01.jpg"
+    ] },
     { id: 11, name: "COCO MADEMOISELLE", brand: "Chanel", price: 1464, stock: true, code: "w117", compareUrl: "https://www.douglas.cz/cs/p/1000722295?variant=103895", compareLabel: "Сравнить цену", image: "https://www.chanel.com/images/t_one/w_0.5,h_0.5,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-default-116420-9601412104222.jpg", gallery: [
       "https://www.chanel.com/images/t_one/w_0.5,h_0.5,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-default-116420-9601412104222.jpg",
       "https://www.chanel.com/images/t_one/t_fnbedito/q_auto:good,f_auto,fl_lossy,dpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-1-7fl-oz--packshot-alternative-v1-116420-9571452289054.jpg"
@@ -2136,7 +2141,7 @@ const FRAGRANCES = {
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
-  'w211', 'w210', 'w209', 'w208', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w211', 'w210', 'w209', 'w208', 'w207', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
@@ -2660,7 +2665,15 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'PARADIGME') {
+  if (p.name === 'GOOD GIRL BLUSH') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> бергамот, миндаль, лимон</div>
+      <div><strong>Ноты сердца:</strong> пион, иланг-иланг, жасмин</div>
+      <div><strong>Базовые ноты:</strong> ваниль, кумарин, мускус</div>
+      <div><strong>Тип аромата:</strong> шипровый, цветочный</div>
+      <div><strong>Сезон:</strong> 🌼 весна, ☀️ лето, 🍂 начало осени</div>
+    `;
+  } else if (p.name === 'PARADIGME') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> бергамот, герань, лавандин, ананас</div>
       <div><strong>Ноты сердца:</strong> ирис, жасмин</div>

@@ -1600,8 +1600,8 @@
 <script src="assets/payment-qr.js"></script>
 <script>
 /* ====== Данные каталога (совпадают с ботом) ====== */
-const CATEGORY_ACCENT = { Women: 'var(--powder)', Luxury: 'var(--brass)', Men: 'var(--sage)', Zodiac: 'var(--wine)', FAQ: 'var(--wine)' };
-const CATEGORY_LABEL = { Women: 'Women', Luxury: 'Luxury', Men: 'Men', Zodiac: 'Гороскопы', FAQ: 'Часто задаваемые вопросы' };
+const CATEGORY_ACCENT = { Women: 'var(--powder)', New: 'var(--brass)', Luxury: 'var(--brass)', Men: 'var(--sage)', Zodiac: 'var(--wine)', FAQ: 'var(--wine)' };
+const CATEGORY_LABEL = { Women: 'Women', New: 'Новинки', Luxury: 'Luxury', Men: 'Men', Zodiac: 'Гороскопы', FAQ: 'Часто задаваемые вопросы' };
 
 const FRAGRANCES = {
   Luxury: [
@@ -2356,7 +2356,7 @@ function flaconSVG(color) {
 /* ====== Рендер ====== */
 function renderTabs() {
   const tabs = document.getElementById('tabs');
-  const categoryRows = [['Women', 'Luxury'], ['Men', 'Zodiac', 'FAQ']];
+  const categoryRows = [['Women', 'New', 'Luxury'], ['Men', 'Zodiac', 'FAQ']];
   tabs.innerHTML = categoryRows.map(row => `
     <div class="tab-row">
       ${row.map(cat => `
@@ -2528,8 +2528,9 @@ function renderList() {
 
   const accent = CATEGORY_ACCENT[currentCategory];
   const isZodiac = currentCategory === 'Zodiac';
+  const isNew = currentCategory === 'New';
   const zodiacIds = isZodiac ? new Set(ZODIAC_SIGNS.find(s => s.key === zodiacFilter).ids) : null;
-  const sourceProducts = isZodiac ? Object.values(FRAGRANCES).flat() : FRAGRANCES[currentCategory];
+  const sourceProducts = isZodiac || isNew ? Object.values(FRAGRANCES).flat() : FRAGRANCES[currentCategory];
   const sortedProducts = [...sourceProducts].sort((a, b) =>
     priceSort === 'desc' ? unitPrice(b) - unitPrice(a) : unitPrice(a) - unitPrice(b)
   );
@@ -2537,6 +2538,7 @@ function renderList() {
   const visibleProducts = sortedProducts.filter(p =>
     p.price >= priceFilter.min &&
     p.price <= priceFilter.max &&
+    (!isNew || p.isNew) &&
     (!zodiacIds || zodiacIds.has(p.id)) &&
     (!searchQuery || `${p.brand} ${p.name} ${providedProductCode(p)}`.toLocaleLowerCase('ru-RU').includes(searchQuery))
   );

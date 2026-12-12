@@ -1652,6 +1652,11 @@ const FRAGRANCES = {
     ] },
   ],
   Men: [
+    { id: 115, name: "SCANDAL POUR HOMME", brand: "Jean Paul Gaultier", price: 949, stock: true, isNew: true, code: "m053", compareUrl: "https://www.douglas.cz/cs/p/5010037066", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/01/4c/d2/014cd271402f8888a53b336709a2eb54.jpg", gallery: [
+      "https://i.pinimg.com/736x/01/4c/d2/014cd271402f8888a53b336709a2eb54.jpg",
+      "https://static.essensworld.com/images/r/200/goods/galleries/m05350x/m_053.jpg",
+      "https://static.essensworld.com/images/goods/full/M_053_01.jpg"
+    ] },
     { id: 7, name: "AVENTUS", brand: "Creed", price: 1400, stock: true, code: "m903", compareUrl: "https://www.notino.cz/creed/aventus-parfemovana-voda-pro-muze/p-628844/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/creed/3508440505118_01/aventus___250625.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/creed/3508440505118_01/aventus___250625.jpg",
       "https://static.essensworld.com/images/r/200/goods/galleries/m90350x/m_903.jpg",
@@ -2130,7 +2135,7 @@ const PROVIDED_PRODUCT_CODES = new Set([
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
-  'm050', 'm049', 'm048', 'm047', 'm046', 'm045', 'm042', 'm041', 'm040', 'm034',
+  'm053', 'm050', 'm049', 'm048', 'm047', 'm046', 'm045', 'm042', 'm041', 'm040', 'm034',
   'm029', 'm025', 'm024', 'm022', 'm016', 'm015', 'm008', 'm007', 'm003', 'm001'
 ]);
 const MAX_PRODUCT_PRICE = Math.max(...Object.values(FRAGRANCES).flat().map(p => p.price));
@@ -2650,7 +2655,14 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'GODDESS') {
+  if (p.name === 'SCANDAL POUR HOMME') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> лаванда, мускатный шалфей, апельсин, мандарин</div>
+      <div><strong>Ноты сердца:</strong> карамель, бобы тонка, жасмин</div>
+      <div><strong>Базовые ноты:</strong> дубовый мох, кедровое дерево, мускус, амбра</div>
+      <div><strong>Сезон:</strong> 🍂 осень, ❄️ зима</div>
+    `;
+  } else if (p.name === 'GODDESS') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> ваниль, лаванда, какао, имбирь</div>
       <div><strong>Ноты сердца:</strong> ваниль, икра</div>

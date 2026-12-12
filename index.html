@@ -1060,6 +1060,53 @@
     outline: 2px solid #ffd9a0;
     outline-offset: 4px;
   }
+  .product-recommendations {
+    margin: 24px 0 0;
+  }
+  .product-recommendations[hidden] { display: none; }
+  .product-recommendations h3 {
+    margin: 0 0 12px;
+    color: #f3ece4;
+    font-size: 16px;
+  }
+  .recommendations-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .recommendation {
+    flex: 0 0 140px;
+    padding: 8px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--paper-raised);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: start;
+  }
+  .recommendation:focus-visible {
+    outline: 2px solid #ffd9a0;
+    outline-offset: -2px;
+  }
+  .recommendation img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 8px;
+  }
+  .recommendation-brand, .recommendation-name {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .recommendation-brand { font-size: 11px; }
+  .recommendation-name { margin-top: 3px; font-size: 12px; font-weight: 600; }
 
   .product-visual {
     display: flex;
@@ -1573,6 +1620,10 @@
   </div>
   <a class="price-compare-link" id="priceCompareLink" href="#" target="_blank" rel="noopener noreferrer">Найти на Heureka.cz</a>
   <button class="btn btn-primary" id="pAddBtn">Добавить в корзину</button>
+  <section class="product-recommendations" id="productRecommendations" aria-labelledby="recommendationsHeading" hidden>
+    <h3 id="recommendationsHeading">Вам могут понравиться новинки</h3>
+    <div class="recommendations-list" id="recommendationsList"></div>
+  </section>
 </div>
 
 <div class="sheet" id="cartSheet">
@@ -2646,9 +2697,44 @@ function renderProductVisual(product) {
   `;
 }
 
+function renderProductRecommendations(product) {
+  const category = productCategory(product);
+  const recommendations = Object.values(FRAGRANCES).flat().filter(candidate =>
+    candidate.isNew && candidate.id !== product.id &&
+    (category === 'Luxury' || productCategory(candidate) === 'Luxury' || productCategory(candidate) === category)
+  );
+  const section = document.getElementById('productRecommendations');
+  const list = document.getElementById('recommendationsList');
+  section.hidden = recommendations.length === 0;
+  list.replaceChildren();
+  list.scrollLeft = 0;
+  recommendations.forEach(candidate => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'recommendation';
+    if (candidate.image) {
+      const image = document.createElement('img');
+      image.src = candidate.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      button.appendChild(image);
+    }
+    const brand = document.createElement('span');
+    brand.className = 'recommendation-brand';
+    brand.textContent = candidate.brand;
+    const name = document.createElement('span');
+    name.className = 'recommendation-name';
+    name.textContent = candidate.name;
+    button.append(brand, name);
+    button.addEventListener('click', () => openProduct(candidate.id));
+    list.appendChild(button);
+  });
+}
+
 function openProduct(id) {
   const p = PRODUCTS_BY_ID[id];
   selectedProductId = id;
+  document.getElementById('productSheet').scrollTop = 0;
   document.getElementById('pBrand').textContent = p.brand;
   const genderLabel = productCategory(p) === 'Women' ? 'Women' : productCategory(p) === 'Men' ? 'Men' : '';
   document.getElementById('pGender').textContent = genderLabel;
@@ -3969,6 +4055,7 @@ function openProduct(id) {
   priceCompareLink.href = p.compareUrl || p.heurekaUrl || `https://www.heureka.cz/?h%5Bfraze%5D=${encodeURIComponent(searchQuery)}`;
   priceCompareLink.textContent = p.compareLabel || 'Сравнить цены на Heureka.cz';
   priceCompareLink.setAttribute('aria-label', `${priceCompareLink.textContent} для ${searchProductName}`);
+  renderProductRecommendations(p);
   const addBtn = document.getElementById('pAddBtn');
   if (p.stock) {
     addBtn.textContent = 'Добавить в корзину';

@@ -1620,10 +1620,10 @@ const FRAGRANCES = {
       "https://static.essensworld.com/images/goods/full/lux02_Silver_Orange_01.jpg",
       "https://static.essensworld.com//images/goods/galleries/lux02/lux02_Silver_Orange_02.jpg"
     ] },
-    { id: 4, name: "FLEUR NARCOTIQUE", brand: "Nishane", price: 1084, stock: true, code: "lux-04", compareUrl: "https://www.ingredients-store.com/ex-nihilo-fleur-narcotique-eau-de-parfum", compareLabel: "Сравнить цену", image: "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.27571.2x.avif", gallery: [
-      "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.27571.2x.avif",
-      "https://static.essensworld.com/images/goods/full/lux03_Ultramarine_Blue_01.jpg",
-      "https://static.essensworld.com//images/goods/galleries/lux03/lux03_Ultramarine_Blue_03.jpg"
+    { id: 4, name: "FLEUR NARCOTIQUE", brand: "Ex Nihilo", price: 2450, stock: true, isNew: true, code: "Ultramarine Blue Niche", compareUrl: "https://www.ingredients-store.com/ex-nihilo-fleur-narcotique-eau-de-parfum", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/fb/e8/c7/fbe8c7faaa0de0892c5346e80ed3f68c.jpg", gallery: [
+      "https://i.pinimg.com/736x/fb/e8/c7/fbe8c7faaa0de0892c5346e80ed3f68c.jpg",
+      "https://i.pinimg.com/1200x/fa/12/78/fa12787b2209a062d3444bb97d14b1aa.jpg",
+      "https://static.essensworld.com/images/goods/full/lux03_Ultramarine_Blue_01.jpg"
     ] },
     { id: 5, name: "SIRRAH", brand: "Maison", price: 2797, stock: true, code: "lux-05", compareUrl: "https://www.notino.cz/tiziana-terenzi/sirrah-parfemovy-extrakt-unisex/", compareLabel: "Сравнить цену", image: "https://cdn.notinoimg.com/detail_main_mq/tiziana-terenzi/8016741642555_01-o/sirrah___210913.jpg", gallery: [
       "https://cdn.notinoimg.com/detail_main_mq/tiziana-terenzi/8016741642555_01-o/sirrah___210913.jpg",
@@ -2141,6 +2141,7 @@ const FRAGRANCES = {
 const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
+  'Ultramarine Blue Niche',
   'w211', 'w210', 'w209', 'w208', 'w207', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
@@ -3034,7 +3035,7 @@ function openProduct(id) {
       <div><strong>Ноты сердца:</strong> жасмин, пион, цветок апельсина</div>
       <div><strong>База:</strong> древесные ноты, мох, мускус</div>
       <div><strong>Тип аромата:</strong> цветочный, древесный</div>
-      <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.15);"><strong>Сезон:</strong> <span style="font-size:12px;">🌼</span> весна, <span style="font-size:12px;">☀️</span> лето, <span style="font-size:12px;">🍂</span> осень</div>
+      <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.15);"><strong>Сезон:</strong> <span style="font-size:12px;">🌼</span> весна, <span style="font-size:12px;">☀️</span> лето</div>
     `;
   } else if (p.name === 'FLOWERBOMB') {
     productDescription.innerHTML = `

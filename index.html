@@ -1857,6 +1857,11 @@ const FRAGRANCES = {
     ] },
   ],
   Women: [
+    { id: 118, name: "MIUTINE", brand: "Miu Miu", price: 1740, stock: true, isNew: true, code: "w206", compareUrl: "https://www.sephora.cz/p/miu-miu-miutine---parfemovana-voda-P1000209215.html", compareLabel: "Сравнить цену", image: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/M/MIU_MIU/P1000209215/112845-media_2.jpg", gallery: [
+      "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/M/MIU_MIU/P1000209215/112845-media_2.jpg",
+      "https://static.essensworld.com//images/goods/galleries/w20650x/w_206.jpg",
+      "https://static.essensworld.com/images/goods/full/W_206_01.jpg"
+    ] },
     { id: 117, name: "GOOD GIRL BLUSH", brand: "Carolina Herrera", price: 1595, stock: true, isNew: true, code: "w207", compareUrl: "https://www.sephora.cz/p/good-girl-blush---parfemova-voda-P10047537.html", compareLabel: "Сравнить цену", image: "https://i.pinimg.com/736x/b9/81/48/b981480d25389244bb0c2e5965ef4551.jpg", gallery: [
       "https://i.pinimg.com/736x/b9/81/48/b981480d25389244bb0c2e5965ef4551.jpg",
       "https://static.essensworld.com//images/goods/galleries/w20750x/w_207.jpg",
@@ -2193,7 +2198,7 @@ const PRODUCTS_BY_ID = {};
 Object.values(FRAGRANCES).flat().forEach(p => PRODUCTS_BY_ID[p.id] = p);
 const PROVIDED_PRODUCT_CODES = new Set([
   'Ultramarine Blue Niche',
-  'w211', 'w210', 'w209', 'w208', 'w207', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
+  'w211', 'w210', 'w209', 'w208', 'w207', 'w206', 'w204', 'w203', 'w202', 'w201', 'w200', 'w199', 'w198', 'w197', 'w196', 'w195',
   'w193', 'w188', 'w187', 'w184', 'w183', 'w182', 'w181', 'w177', 'w172', 'w171',
   'w157', 'w153', 'w151', 'w150', 'w148', 'w145', 'w142', 'w141', 'w127', 'w124',
   'w118', 'w117', 'w115', 'w111', 'w106', 'w105', 'w104',
@@ -2754,7 +2759,14 @@ function openProduct(id) {
   if (volumeEl) volumeEl.textContent = '50 ml';
   renderDeliveryOptions('productDeliveryOptions', 'productDelivery');
   const productDescription = document.getElementById('productDescription');
-  if (p.name === 'GOOD GIRL BLUSH') {
+  if (p.name === 'MIUTINE') {
+    productDescription.innerHTML = `
+      <div><strong>Верхние ноты:</strong> клубника, ананас, яблоко</div>
+      <div><strong>Ноты сердца:</strong> роза, гардения, жасмин</div>
+      <div><strong>Базовые ноты:</strong> сахар, мускус, древесные ноты</div>
+      <div><strong>Сезон:</strong> 🌼 весна, ☀️ лето, 🍂 осень</div>
+    `;
+  } else if (p.name === 'GOOD GIRL BLUSH') {
     productDescription.innerHTML = `
       <div><strong>Верхние ноты:</strong> бергамот, миндаль, лимон</div>
       <div><strong>Ноты сердца:</strong> пион, иланг-иланг, жасмин</div>
